@@ -8,8 +8,8 @@ import html, json, os, pathlib, re, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 CHECK = '--check' in sys.argv
 SITE = 'https://veriga.chiuta.ro/'
-LANGS = ['en', 'fr', 'it', 'es', 'pt', 'de', 'hu']
-LOCALE = {'ro': 'ro_RO', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'es': 'es_ES', 'pt': 'pt_PT', 'de': 'de_DE', 'hu': 'hu_HU'}
+LANGS = ['en', 'fr', 'it', 'es', 'pt', 'de', 'hu'] + ['uk', 'rmy', 'tr', 'crh', 'ru', 'sr', 'sk', 'bg', 'hr', 'el', 'yi', 'cs', 'pl', 'hy', 'rue', 'sq', 'mk', 'eo', 'la']
+LOCALE = {'ro': 'ro_RO', 'en': 'en_US', 'fr': 'fr_FR', 'it': 'it_IT', 'es': 'es_ES', 'pt': 'pt_PT', 'de': 'de_DE', 'hu': 'hu_HU', 'uk': 'uk_UA', 'rmy': 'rmy', 'tr': 'tr_TR', 'crh': 'crh_UA', 'ru': 'ru_RU', 'sr': 'sr_RS', 'sk': 'sk_SK', 'bg': 'bg_BG', 'hr': 'hr_HR', 'el': 'el_GR', 'yi': 'yi', 'cs': 'cs_CZ', 'pl': 'pl_PL', 'hy': 'hy_AM', 'rue': 'rue', 'sq': 'sq_AL', 'mk': 'mk_MK', 'eo': 'eo', 'la': 'la'}
 src_path = os.path.join(root, 'index.html')
 src = pathlib.Path(src_path).read_text(encoding='utf-8')
 
@@ -33,7 +33,7 @@ def build(l):
         t = en if l == 'en' else STR[l].get(ro, en)
         return m.group(1) + html.escape(t, quote=False) + m.group(6)
     s = EL.sub(sub, s)
-    s = s.replace('<html lang="ro">', f'<html lang="{l}">', 1)
+    s = s.replace('<html lang="ro">', f'<html lang="{l}"' + (' dir="rtl"' if l == 'yi' else '') + '>', 1)
     title, desc = META[l]
     s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(title, quote=False)}</title>', s, count=1)
     s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)
