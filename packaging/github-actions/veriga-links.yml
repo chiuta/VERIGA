@@ -1,0 +1,71 @@
+# Exemplu / Example — copy to .github/workflows/veriga-links.yml in YOUR repository.
+# Checks the links of a built static site (a folder) with the VERIGA CLI release binary:
+#  - the binary is downloaded from the GitHub release and verified against SHA256SUMS;
+#  - exit code 2 (broken links) fails the job, 3 (truncated/cancelled) fails it too;
+#  - the HTML report (filterable), JSON and SARIF are kept as an artifact;
+#  - SARIF is shown in the repository's "Code scanning" tab (optional step).
+# Runner: ubuntu-26.04. The actions below run on the runner's own Node.js (24 or newer);
+# VERIGA itself is a static binary and needs no Node.js.
+name: links
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 1"   # weekly: external links rot even when the code does not change
+
+permissions:
+  contents: read
+
+env:
+  VERIGA_VERSION: "1.5.1"      # a tag from https://github.com/chiuta/VERIGA/releases
+  SITE_DIR: "public"           # the folder your build produces (or run your build first)
+
+jobs:
+  links:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write   # only for the SARIF upload step; remove it with the step
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+
+      # - run: <your site build command here, e.g. hugo / npm run build / mkdocs build>
+
+      - name: Install VERIGA (checksum verified)
+        run: |
+          set -euo pipefail
+          base="https://github.com/chiuta/VERIGA/releases/download/v${VERIGA_VERSION}"
+          a="veriga-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL -O "$base/$a" -O "$base/SHA256SUMS"
+          grep " $a\$" SHA256SUMS | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/veriga"
+          tar xzf "$a" -C "$RUNNER_TEMP/veriga" --strip-components=1
+          echo "$RUNNER_TEMP/veriga" >> "$GITHUB_PATH"
+
+      - name: Check links
+        run: |
+          # Local folder: file links, fragments and orphans are checked; add the start URL(s)
+          # of a deployed site instead of the folder to crawl it over HTTP.
+          # --no-fail is NOT used: exit code 2 = broken links, 3 = incomplete check.
+          veriga "$SITE_DIR" --orphans "$SITE_DIR" --fragments \
+            -o veriga-report.html -o veriga-report.json -o veriga-report.sarif
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veriga-report
+          path: |
+            veriga-report.html
+            veriga-report.json
+            veriga-report.sarif
+          if-no-files-found: ignore
+
+      - name: Show findings in Code scanning (optional)
+        if: always() && hashFiles('veriga-report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: veriga-report.sarif
+          category: veriga

@@ -617,14 +617,19 @@ input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--bd);border
 pre{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow:auto;font-size:.8rem}
 "#;
 
-fn pill(r: &LinkResult, cfg: &crate::config::Config) -> String {
-    let cls = if r.status.is_broken(cfg) {
-        "p-bad"
+/// Categoria de filtrare a unui rezultat: `bad` (rupt), `ok` sau `warn` (restul).
+fn filter_class(r: &LinkResult, cfg: &crate::config::Config) -> &'static str {
+    if r.status.is_broken(cfg) {
+        "bad"
     } else if matches!(r.status, Status::Ok) {
-        "p-ok"
+        "ok"
     } else {
-        "p-warn"
-    };
+        "warn"
+    }
+}
+
+fn pill(r: &LinkResult, cfg: &crate::config::Config) -> String {
+    let cls = format!("p-{}", filter_class(r, cfg));
     let code = r.http_status.map(|c| format!("{c} · ")).unwrap_or_default();
     format!(
         "<span class=\"pill {cls}\">{}{}</span>",
@@ -663,7 +668,7 @@ fn parents_html(r: &LinkResult, max: usize) -> String {
 }
 
 /// Scriptul inline al raportului (filtrare tabel); hash-ul lui intră în CSP.
-const REPORT_JS: &str = "document.getElementById('q').addEventListener('input',function(e){var v=e.target.value.toLowerCase();document.querySelectorAll('#all tr').forEach(function(tr,i){if(i===0)return;tr.style.display=tr.textContent.toLowerCase().indexOf(v)<0?'none':''})})";
+const REPORT_JS: &str = "var q=document.getElementById('q'),f=document.getElementById('f');function a(){var v=q.value.toLowerCase(),s=f.value;document.querySelectorAll('#all tr').forEach(function(tr,i){if(i===0)return;var ok=(s===''||tr.dataset.s===s||tr.dataset.c===s)&&tr.textContent.toLowerCase().indexOf(v)>=0;tr.style.display=ok?'':'none'})}q.addEventListener('input',a);f.addEventListener('change',a)";
 
 /// Valoare CSP `'sha256-…'` pentru un script inline.
 pub(crate) fn csp_hash(js: &str) -> String {
@@ -973,12 +978,35 @@ pub fn to_html(s: &Session) -> String {
     }
 
     // Toate
+    let mut present: Vec<Status> = s.results.iter().map(|r| r.status).collect();
+    present.sort();
+    present.dedup();
+    let mut opts = format!(
+        "<option value=\"\">{}</option><option value=\"bad\">{}</option><option value=\"warn\">{}</option><option value=\"ok\">OK</option>",
+        tr(lang, "Toate stările", "All statuses"),
+        tr(lang, "Doar rupte", "Broken only"),
+        tr(
+            lang,
+            "Avertismente / redirecționări",
+            "Warnings / redirects"
+        ),
+    );
+    for st in &present {
+        let _ = write!(
+            opts,
+            "<option value=\"{st:?}\">{}</option>",
+            esc(st.label(lang))
+        );
+    }
     let _ = write!(
         o,
-        "<h2>{} ({})</h2><details><summary>{}</summary><input type=\"search\" id=\"q\" placeholder=\"{}\"><table id=\"all\"><tr><th>URL</th><th>{}</th><th>{}</th><th>{}</th><th>{}</th></tr>",
+        "<h2>{} ({})</h2><details><summary>{}</summary><label>{} <select id=\"f\">{}</select></label> <input type=\"search\" id=\"q\" aria-label=\"{}\" placeholder=\"{}\"><table id=\"all\"><tr><th>URL</th><th>{}</th><th>{}</th><th>{}</th><th>{}</th></tr>",
         tr(lang, "Toate URL-urile", "All URLs"),
         s.results.len(),
         tr(lang, "Arată tabelul", "Show table"),
+        tr(lang, "Filtru după stare", "Filter by status"),
+        opts,
+        tr(lang, "Filtrează…", "Filter…"),
         tr(lang, "Filtrează…", "Filter…"),
         tr(lang, "Stare", "Status"),
         tr(lang, "Tip", "Type"),
@@ -988,7 +1016,9 @@ pub fn to_html(s: &Session) -> String {
     for r in &s.results {
         let _ = write!(
             o,
-            "<tr><td class=\"u\">{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+            "<tr data-s=\"{:?}\" data-c=\"{}\"><td class=\"u\">{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+            r.status,
+            filter_class(r, &s.config),
             esc(&r.url),
             pill(r, &s.config),
             esc(r.kind.label(lang)),
@@ -1073,6 +1103,25 @@ mod tests {
         assert_eq!(c.lines().count(), 2);
         assert!(to_sitemap_xml(&s).contains("<loc>https://ex.ro/</loc>"));
         assert!(to_tree_text(&s, 5).contains("✗ https://ex.ro/lipsa"));
+    }
+
+    #[test]
+    fn html_report_has_status_filter() {
+        let s = sample();
+        let h = to_html(&s);
+        assert!(h.contains("<select id=\"f\">"));
+        assert!(h.contains("<option value=\"NotFound\">"));
+        assert!(h.contains("<option value=\"Ok\">"));
+        assert!(
+            !h.contains("<option value=\"Timeout\">"),
+            "doar stările prezente"
+        );
+        assert!(h.contains("<tr data-s=\"NotFound\" data-c=\"bad\">"));
+        assert!(h.contains("<tr data-s=\"Ok\" data-c=\"ok\">"));
+        assert!(h.contains(&super::csp_hash(super::REPORT_JS)));
+        let mut e = sample();
+        e.config.lang = "en".into();
+        assert!(to_html(&e).contains("Broken only"));
     }
 
     #[test]

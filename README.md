@@ -85,6 +85,8 @@ veriga https://example.com --ignore-status 999 --exclude '/logout' -o s.veriga
 
 Exit code `2` if broken links were found (useful in CI); `--no-fail` turns it off. `veriga --help` lists everything. Exit code `3` if the run was cancelled or truncated by `--max-urls` / `--max-per-pattern` (crawler traps, default 5000 pages per path template); `3` takes precedence over `2`. `veriga check URL` is equivalent to `veriga URL`.
 
+Ready-to-copy GitHub Actions workflow (verified download, exit code, HTML + JSON + SARIF reports): [`packaging/github-actions/veriga-links.yml`](packaging/github-actions/veriga-links.yml).
+
 ## Building
 
 ```bash

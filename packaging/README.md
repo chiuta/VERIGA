@@ -8,6 +8,7 @@
 | **systemd** (oneshot + timer, hardened) | `systemd/` | `systemd-analyze verify` in CI |
 | **.deb / .rpm** (amd64+arm64) | `deb/build.sh` | `.deb` installed in CI; `.rpm` inspected only |
 | **Kubernetes** CronJob | `k8s/cronjob.yaml` | YAML-parsed in CI; not applied to a cluster |
+| **GitHub Actions** workflow (CI link check: checksum-verified binary, exit code, HTML/JSON/SARIF reports) | `github-actions/veriga-links.yml` | YAML-parsed; the download + verify + run steps were tried by hand with the v1.5.1 release binary; **the workflow itself was not run on GitHub** |
 | **WordPress** plugin (WP ≥ 6.2, tested up to 7.1.4, PHP ≥ 7.4) | `wordpress/veriga-link-checker/` ← `python3 wordpress/build.py` (ZIP in `dist/`) | PHP-linted; logic tested with WP stubs against the real binary (`wordpress/tests/`) in CI; **not yet run inside a live WordPress** |
 | **YunoHost** (package format v2) | `yunohost/` | structure checked (`yunohost/check.py`); **`package_check` not yet run on a live YunoHost** |
 
