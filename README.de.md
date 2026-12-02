@@ -168,7 +168,7 @@ Unterstütze das Projekt: https://www.buymeacoffee.com/echo.of.the.strings
 VERIGA ist eine **unabhängige Implementierung**, kein dokumentiertes Clean-Room-Projekt. Es wurde kein förmliches Clean-Room-Verfahren (getrennte Analyse- und Implementierungsteams, geprüfte Spezifikationen) angewandt, und der Verlauf des Repositorys beginnt mit einem einzigen großen Commit. Der Code entstand aus dem allgemeinen Verhalten von Link-Prüfern und aus öffentlichen Spezifikationen (HTML, CSS, HTTP, robots.txt/RFC 9309, FTP, sitemaps.org). Dass kein Code und keine ausführbare Datei eines anderen Link-Prüfers verwendet wurde, ist eine Erklärung des Autors und nicht bewiesen: Die Entwicklungssitzungen wurden nur teilweise geprüft, und das Fehlen einer solchen Verwendung in den ungeprüften Teilen lässt sich nicht belegen. Herkunftsnachweis und offene Punkte:
 [docs/clean-room/PROVENANCE.md](docs/clean-room/PROVENANCE.md).
 
-Lizenz: MIT.
+Lizenz: Apache-2.0.
 
 ## Sicherheit und Bedrohungsmodell
 
@@ -193,6 +193,6 @@ VERIGA verarbeitet nicht vertrauenswürdige Inhalte (Webseiten, exportierte Date
 | URL | WHATWG URL / IDNA (UTS 46) über die `url`-Crate (mit `idna`) |
 | Sitemap | sitemaps.org 0.9 (Index + urlset) |
 | Web (veriga.html) | **WCAG 2.2 AA** (axe-core 4.14: 0 Verstöße, helles/dunkles Design), WAI-ARIA-APG-Tabs mit Tastatur, `prefers-reduced-motion`, `forced-colors`, Ziele ≥ 24 px, `status`-/`progressbar`-Regionen; **CSP** mit Hashes (kein `unsafe-inline` für Skripte), `referrer: no-referrer`; exportierte Berichte tragen ihre eigene CSP |
-| Lieferkette | `LICENSE` (MIT), `SECURITY.md`, `deny.toml`, Dependabot, Releases mit SHA-256-Summen und einer Provenienz-Attestierung (Sigstore/SLSA), keine Drittanbieter-Actions beim Veröffentlichen |
+| Lieferkette | `LICENSE` (Apache-2.0), `SECURITY.md`, `deny.toml`, Dependabot, Releases mit SHA-256-Summen und einer Provenienz-Attestierung (Sigstore/SLSA), keine Drittanbieter-Actions beim Veröffentlichen |
 
 Web-Tests: `cd web/tests && npm install && npx playwright install chromium && npm test`. Nach jeder Änderung an `veriga.html`: `python3 web/stamp-csp.py web/veriga.html`.

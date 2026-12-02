@@ -168,7 +168,7 @@ A projekt támogatása: https://www.buymeacoffee.com/echo.of.the.strings
 A VERIGA **független megvalósítás**, nem dokumentált clean-room projekt. Nem alkalmaztak formális eljárást (külön elemző és megvalósító csapat, ellenőrzött specifikációk), és a tároló története egyetlen nagy commit-tal kezdődik. A kód a hivatkozás-ellenőrzők általános viselkedéséből és nyilvános specifikációkból (HTML, CSS, HTTP, robots.txt/RFC 9309, FTP, sitemaps.org) készült. Az, hogy más hivatkozás-ellenőrző kódját vagy futtatható állományát nem használták, a szerző nyilatkozata, és nem bizonyított: a fejlesztési munkameneteket csak részben vizsgálták át, a nem vizsgált részekben az ilyen használat hiánya nem igazolható. A származási nyilvántartás és a nyitott pontok:
 [docs/clean-room/PROVENANCE.md](docs/clean-room/PROVENANCE.md).
 
-Licenc: MIT.
+Licenc: Apache-2.0.
 
 ## Biztonság és fenyegetésmodell
 
@@ -193,6 +193,6 @@ A VERIGA nem megbízható tartalmat dolgoz fel (weboldalak, exportált fájlok, 
 | URL | WHATWG URL / IDNA (UTS 46) az `url` crate-en keresztül (az `idna`-val) |
 | Sitemap | sitemaps.org 0.9 (index + urlset) |
 | Web (veriga.html) | **WCAG 2.2 AA** (axe-core 4.14: 0 szabálysértés, világos/sötét téma), WAI-ARIA APG fülek billentyűzettel, `prefers-reduced-motion`, `forced-colors`, célméret ≥ 24 px, `status`/`progressbar` régiók; **CSP** hash-ekkel (szkriptekhez nincs `unsafe-inline`), `referrer: no-referrer`; az exportált jelentések saját CSP-t hordoznak |
-| Ellátási lánc | `LICENSE` (MIT), `SECURITY.md`, `deny.toml`, Dependabot, kiadások SHA-256 összegekkel és származási igazolással (Sigstore/SLSA), harmadik féltől származó akciók nélkül a publikálásban |
+| Ellátási lánc | `LICENSE` (Apache-2.0), `SECURITY.md`, `deny.toml`, Dependabot, kiadások SHA-256 összegekkel és származási igazolással (Sigstore/SLSA), harmadik féltől származó akciók nélkül a publikálásban |
 
 Webes tesztek: `cd web/tests && npm install && npx playwright install chromium && npm test`. A `veriga.html` bármilyen módosítása után: `python3 web/stamp-csp.py web/veriga.html`.

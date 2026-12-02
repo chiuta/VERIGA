@@ -6,7 +6,7 @@ members = ["crates/veriga-core", "crates/veriga-cli", "crates/veriga-gui", "crat
 version = "1.5.1"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "Apache-2.0"
 authors = ["Alexio"]
 
 [workspace.dependencies]

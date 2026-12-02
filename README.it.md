@@ -168,7 +168,7 @@ Sostieni il progetto: https://www.buymeacoffee.com/echo.of.the.strings
 VERIGA è un'**implementazione indipendente**, non un progetto clean-room documentato. Non è stata applicata una procedura formale (team separati di analisi e implementazione, specifiche riviste) e la cronologia del repository inizia con un unico grande commit. Il codice è stato scritto a partire dal comportamento generale dei verificatori di link e da specifiche pubbliche (HTML, CSS, HTTP, robots.txt/RFC 9309, FTP, sitemaps.org). Che non siano stati usati codice o eseguibile di un altro verificatore è una dichiarazione dell'autore e non è dimostrato: le sessioni di sviluppo sono state esaminate solo in parte, e l'assenza di tale uso nelle parti non esaminate non può essere provata. Il registro di provenienza e i punti aperti sono in
 [docs/clean-room/PROVENANCE.md](docs/clean-room/PROVENANCE.md).
 
-Licenza: MIT.
+Licenza: Apache-2.0.
 
 ## Sicurezza e modello di minaccia
 
@@ -193,6 +193,6 @@ VERIGA elabora contenuti non attendibili (pagine web, file esportati, file di co
 | URL | WHATWG URL / IDNA (UTS 46) tramite il crate `url` (con `idna`) |
 | Sitemap | sitemaps.org 0.9 (index + urlset) |
 | Web (veriga.html) | **WCAG 2.2 AA** (axe-core 4.14: 0 violazioni, tema chiaro/scuro), schede WAI-ARIA APG con tastiera, `prefers-reduced-motion`, `forced-colors`, target ≥ 24 px, regioni `status`/`progressbar`; **CSP** con hash (niente `unsafe-inline` per gli script), `referrer: no-referrer`; i report esportati includono una CSP propria |
-| Supply chain | `LICENSE` (MIT), `SECURITY.md`, `deny.toml`, Dependabot, release con somme SHA-256 e attestazione di provenienza (Sigstore/SLSA), nessuna action di terze parti nella pubblicazione |
+| Supply chain | `LICENSE` (Apache-2.0), `SECURITY.md`, `deny.toml`, Dependabot, release con somme SHA-256 e attestazione di provenienza (Sigstore/SLSA), nessuna action di terze parti nella pubblicazione |
 
 Test web: `cd web/tests && npm install && npx playwright install chromium && npm test`. Dopo ogni modifica a `veriga.html`: `python3 web/stamp-csp.py web/veriga.html`.

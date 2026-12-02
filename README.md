@@ -170,7 +170,7 @@ implementation teams, reviewed specifications) was applied, and the repository h
 general behaviour of link checkers and from public specifications (HTML, CSS, HTTP, robots.txt/RFC 9309, FTP, sitemaps.org). That no code or executable of another link checker was used is the author's declaration; it is not proven. The development sessions were reviewed only in part, and the absence of such use in the parts not reviewed cannot be shown. The provenance record and its open items are in
 [docs/clean-room/PROVENANCE.md](docs/clean-room/PROVENANCE.md).
 
-License: MIT.
+License: Apache-2.0.
 
 
 ## Security and threat model
@@ -196,6 +196,6 @@ VERIGA processes untrusted content (web pages, exported files, configuration fil
 | URL | WHATWG URL / IDNA (UTS 46) through the `url` crate (with `idna`) |
 | Sitemap | sitemaps.org 0.9 (index + urlset) |
 | Web (veriga.html) | **WCAG 2.2 AA** (axe-core 4.14: 0 violations, light/dark theme), WAI-ARIA APG tabs with keyboard, `prefers-reduced-motion`, `forced-colors`, targets ≥ 24 px, `status`/`progressbar` regions; **CSP** with hashes (no `unsafe-inline` for scripts), `referrer: no-referrer`; exported reports carry their own CSP |
-| Supply chain | `LICENSE` (MIT), `SECURITY.md`, `deny.toml`, Dependabot, releases with SHA-256 sums and a provenance attestation (Sigstore/SLSA), no third-party actions in publishing |
+| Supply chain | `LICENSE` (Apache-2.0), `SECURITY.md`, `deny.toml`, Dependabot, releases with SHA-256 sums and a provenance attestation (Sigstore/SLSA), no third-party actions in publishing |
 
 Web tests: `cd web/tests && npm install && npx playwright install chromium && npm test`. After any change to `veriga.html`: `python3 web/stamp-csp.py web/veriga.html`.

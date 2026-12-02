@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 //! Preseturi de proxy gratuite și etice.
 //!
 //! Criterii pentru intrarea în listă: serviciul este gratuit, rulează *local* la utilizator
