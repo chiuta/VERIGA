@@ -77,7 +77,7 @@ Name: veriga
 Version: $ver
 Release: 1
 Summary: Link checker with scheduled Link Guardian
-License: MIT
+License: Apache-2.0
 URL: https://veriga.chiuta.ro
 BuildArch: $rarch
 AutoReqProv: no
