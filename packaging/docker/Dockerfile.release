@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.title="VERIGA" \
       org.opencontainers.image.description="Verificator de legături — CLI static" \
       org.opencontainers.image.source="https://github.com/chiuta/VERIGA" \
       org.opencontainers.image.url="https://veriga.chiuta.ro" \
-      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.version="${VERSION}"
 COPY --from=prep /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=prep --chown=65532:65532 /data /data
