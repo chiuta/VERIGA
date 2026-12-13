@@ -156,7 +156,7 @@ Susține proiectul: https://www.buymeacoffee.com/echo.of.the.strings
 
 ## Limite cunoscute
 
-- **Protecția de rețea:** verificarea adreselor private rezolvă gazda, apoi clientul HTTP o rezolvă din nou (există o fereastră de DNS rebinding); rulează VERIGA pe site-uri nesigure dintr-o rețea care nu ajunge la intervalele private.
+- **Protecția de rețea:** verificarea adreselor private rezolvă gazda, apoi clientul HTTP o rezolvă din nou iar clientul HTTP reverifică adresa rezolvată la conectare pentru numele văzute ca publice (DNS rebinding refuzat); pentru garanție mai strictă, rulează VERIGA pe site-uri nesigure dintr-o rețea care nu ajunge la intervalele private.
 - **`veriga watch`** citește implicit `./veriga-guardian.json` din directorul curent, iar acel fișier poate indica o comandă `sendmail` și sursele de rescris: nu-l rula într-un director în care nu ai încredere.
 - Nu trimite rapoarte prin e-mail (SMTP) și nu detectează orfani prin FTP — doar prin director local.
 - Sitemap-urile comprimate `.xml.gz` sunt citite (gzip se recunoaște după primii octeți, nu după extensie); dimensiunea decomprimată e plafonată la 50 MB, iar dintr-un sitemap se citesc primele 50.000 de adrese.
@@ -177,7 +177,7 @@ Licență: Apache-2.0.
 
 VERIGA procesează conținut necontrolat (pagini web, fișiere exportate, fișiere de configurare). Măsuri implicite:
 
-- **Anti-SSRF:** țintele private/locale (127.0.0.0/8, RFC1918, link-local, `localhost`, `.local`, IPv6 ULA) sunt blocate, inclusiv după redirect. Dezactivare explicită: `--allow-private` (CLI) / bifa din GUI. *Limită:* rebinding-ul DNS între verificare și conectare nu este închis complet.
+- **Anti-SSRF:** țintele private/locale (127.0.0.0/8, RFC1918, link-local, `localhost`, `.local`, IPv6 ULA) sunt blocate, inclusiv după redirect. Dezactivare explicită: `--allow-private` (CLI) / bifa din GUI. Rebinding-ul DNS între verificare și conectare este refuzat la conectare.
 - **Anteturi sensibile** (`Authorization`, `Cookie`, chei API) se trimit doar către originea internă, niciodată către alte gazde sau după redirect extern.
 - **Filtru de injecție la remedieri:** un URL nou (ex. `Location` ostil) cu ghilimele, `<`, `>`, spații, backtick, backslash sau paranteze în Markdown este refuzat (`unsafe_url_for` / `gUnsafeUrl`).
 - **Scriere sigură:** backup unic, scriere atomică, blocare cooperativă, re-verificarea conținutului înainte de aplicare (TOCTOU), păstrarea permisiunilor/symlink-urilor; propunerile vechi sunt eliminate, nu aplicate pe poziții greșite.

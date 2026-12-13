@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/) · versionare [
 
 ## [Nepublicat / Unreleased]
 
+### Securitate
+- DNS rebinding închis la conectare: un nume verificat ca public și apoi re-rezolvat de clientul HTTP la o adresă privată (ex. 203.0.113.9 apoi 127.0.0.1) este refuzat la conectare (`GuardedResolver`, `Skipped`). PoC local înainte: serviciul intern a primit cererea; după: nicio cerere. Test: `netguard::tests::a_name_checked_as_public_may_not_connect_to_a_private_address`.
+
 ### Reparat
 - Site-ul (`index.html` și paginile `en`, `fr`, `it`, `es`, `pt`, `de`, `hu`) apărea în browsere fără stil, la fel în `v1.5.0` și `v1.5.1`: `web/stamp-site-csp.py` căuta elementele `<style>` în tot documentul, iar un comentariu din codul inclus, care conținea textul „<style>”, era luat drept început de bloc; hash-ul din CSP ieșea pentru un text greșit, iar browserul bloca stilul real al paginii (pe telefon, derulare orizontală de ~3200 px). Ștampilatorul ignoră acum corpul scripturilor, iar paginile sunt re-ștampilate.
 - `web/tests/site-csp.test.js` (rulează în `npm test`) pică dacă un bloc `<style>` al paginilor site-ului nu are hash în CSP, dacă browserul raportează o încălcare CSP de stil sau de script, sau dacă pagina derulează orizontal pe 360 px; verificarea `--check` nu prindea defectul, fiindcă folosea același regex.

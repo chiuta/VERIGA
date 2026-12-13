@@ -134,7 +134,9 @@ impl Shared {
             .tls_info(cfg.check_cert_expiry)
             .cookie_store(cfg.cookies)
             .pool_max_idle_per_host(cfg.per_host.max(1))
-            .pool_idle_timeout(Duration::from_secs(20));
+            .pool_idle_timeout(Duration::from_secs(20))
+            // a doua rezolvare DNS (cea de la conectare) trece prin aceeași verificare anti-SSRF
+            .dns_resolver(Arc::new(crate::netguard::GuardedResolver));
         if let Some(p) = &cfg.proxy {
             b = b.proxy(reqwest::Proxy::all(p.as_str())?);
         }
@@ -541,6 +543,17 @@ fn classify_error(e: &reqwest::Error) -> (Status, String, bool) {
         chain.push_str(" | ");
         chain.push_str(&s.to_string());
         src = s.source();
+    }
+    if chain.contains(crate::netguard::REBIND_BLOCKED) {
+        return (
+            Status::Skipped,
+            tr(
+                "adresă privată/locală blocată la conectare (anti-SSRF, DNS rebinding; vezi --allow-private)",
+                "private/local address blocked at connect time (anti-SSRF, DNS rebinding; see --allow-private)",
+            )
+            .into(),
+            false,
+        );
     }
     let l = chain.to_ascii_lowercase();
     if e.is_timeout() || l.contains("timed out") {

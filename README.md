@@ -156,7 +156,7 @@ Support the project: https://www.buymeacoffee.com/echo.of.the.strings
 
 ## Known limits
 
-- **Network guard:** the private-address check resolves the host, then the HTTP client resolves it again (a DNS-rebinding window exists); run VERIGA on untrusted sites from a network that cannot reach private ranges.
+- **Network guard:** the private-address check resolves the host, then the HTTP client re-checks the resolved address at connect time for names it saw as public (DNS rebinding is refused); for a stricter guarantee still run VERIGA on untrusted sites from a network that cannot reach private ranges.
 - **`veriga watch`** reads `./veriga-guardian.json` from the current directory by default, and that file can name a `sendmail` command and the sources to rewrite: do not run it inside a directory you do not trust.
 - It does not send reports by e-mail (SMTP) and does not detect orphans over FTP — only in a local directory.
 - Compressed `.xml.gz` sitemaps are read (gzip is detected from the first bytes, not the extension); decompressed size is capped at 50 MB and a sitemap is read up to its first 50,000 URLs.
@@ -177,7 +177,7 @@ License: Apache-2.0.
 
 VERIGA processes untrusted content (web pages, exported files, configuration files). Default measures:
 
-- **Anti-SSRF:** private/local targets (127.0.0.0/8, RFC1918, link-local, `localhost`, `.local`, IPv6 ULA) are blocked, including after a redirect. Explicit opt-out: `--allow-private` (CLI) / the GUI checkbox. *Limit:* DNS rebinding between the check and the connection is not fully closed.
+- **Anti-SSRF:** private/local targets (127.0.0.0/8, RFC1918, link-local, `localhost`, `.local`, IPv6 ULA) are blocked, including after a redirect. Explicit opt-out: `--allow-private` (CLI) / the GUI checkbox. DNS rebinding between the check and the connection is refused at connect time.
 - **Sensitive headers** (`Authorization`, `Cookie`, API keys) are sent only to the internal origin, never to other hosts or after an external redirect.
 - **Injection filter for repairs:** a new URL (e.g. a hostile `Location`) containing quotes, `<`, `>`, spaces, backticks, backslashes or brackets in Markdown is refused (`unsafe_url_for` / `gUnsafeUrl`).
 - **Safe writes:** a unique backup, atomic writes, cooperative locking, re-checking the content before applying (TOCTOU), keeping permissions/symlinks; stale proposals are dropped, not applied at wrong positions.

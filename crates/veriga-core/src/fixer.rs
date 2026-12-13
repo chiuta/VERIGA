@@ -183,6 +183,7 @@ pub fn client(timeout: u64, ua: &str) -> anyhow::Result<reqwest::Client> {
         .timeout(Duration::from_secs(timeout))
         .connect_timeout(Duration::from_secs(timeout.clamp(1, 20)))
         .user_agent(ua)
+        .dns_resolver(std::sync::Arc::new(crate::netguard::GuardedResolver))
         .build()?)
 }
 

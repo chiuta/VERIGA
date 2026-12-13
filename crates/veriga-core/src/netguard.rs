@@ -77,6 +77,8 @@ pub fn host_is_private_syntactic(host: &str) -> bool {
 }
 
 /// Verificare completă: literal, nume local sau rezolvare DNS spre adrese private.
+///
+/// Un nume găsit public aici este reținut: [`GuardedResolver`] îl verifică din nou în clipa conectării.
 pub async fn host_is_private(host: &str, port: u16) -> bool {
     if host_is_private_syntactic(host) {
         return true;
@@ -86,13 +88,88 @@ pub async fn host_is_private(host: &str, port: u16) -> bool {
         return false;
     }
     match tokio::net::lookup_host((h, port)).await {
-        Ok(addrs) => addrs.into_iter().any(|a| ip_is_private(a.ip())),
+        Ok(addrs) => {
+            let private = addrs.into_iter().any(|a| ip_is_private(a.ip()));
+            if !private {
+                remember_public(h);
+            }
+            private
+        }
         Err(_) => false,
+    }
+}
+
+/// Textul erorii date de [`GuardedResolver`]; `check::classify_error` îl recunoaște și raportează
+/// legătura ca „omisă (anti-SSRF)”, nu ca eroare de DNS.
+pub const REBIND_BLOCKED: &str = "veriga: private address at connect time (anti-SSRF)";
+
+/// Numele de gazdă pe care verificarea anti-SSRF le-a găsit publice (litere mici, fără punct final).
+fn public_names() -> &'static std::sync::Mutex<std::collections::HashSet<String>> {
+    static NAMES: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<String>>> =
+        std::sync::OnceLock::new();
+    NAMES.get_or_init(Default::default)
+}
+
+fn name_key(host: &str) -> String {
+    host.trim_end_matches('.').to_ascii_lowercase()
+}
+
+fn remember_public(host: &str) {
+    if let Ok(mut set) = public_names().lock() {
+        set.insert(name_key(host));
+    }
+}
+
+/// Un nume trecut de verificare ca public nu are voie să se rezolve, la conectare, spre o adresă
+/// privată. Numele care nu au trecut prin verificare (un proxy din rețeaua locală, gazda privată
+/// dată explicit ca start, totul sub `--allow-private`) nu sunt atinse.
+fn rebound(host: &str, addrs: &[std::net::SocketAddr]) -> bool {
+    addrs.iter().any(|a| ip_is_private(a.ip()))
+        && public_names()
+            .lock()
+            .map(|set| set.contains(&name_key(host)))
+            .unwrap_or(true)
+}
+
+/// Rezolvator DNS pentru clienții HTTP: închide fereastra de „DNS rebinding” dintre verificarea
+/// anti-SSRF (o rezolvare) și conexiunea propriu-zisă (altă rezolvare, făcută de clientul HTTP).
+/// Un server DNS ostil poate răspunde întâi cu o adresă publică și apoi cu 127.0.0.1 sau
+/// 169.254.169.254; a doua rezolvare este cea folosită la conectare, deci aici se verifică.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct GuardedResolver;
+
+impl reqwest::dns::Resolve for GuardedResolver {
+    fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
+        let host = name.as_str().to_string();
+        Box::pin(async move {
+            let addrs: Vec<std::net::SocketAddr> =
+                tokio::net::lookup_host((host.as_str(), 0)).await?.collect();
+            if rebound(&host, &addrs) {
+                return Err(Box::new(std::io::Error::new(
+                    std::io::ErrorKind::PermissionDenied,
+                    REBIND_BLOCKED,
+                )) as Box<dyn std::error::Error + Send + Sync>);
+            }
+            Ok(Box::new(addrs.into_iter()) as reqwest::dns::Addrs)
+        })
     }
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_name_checked_as_public_may_not_connect_to_a_private_address() {
+        let sa = |s: &str| s.parse::<std::net::SocketAddr>().unwrap();
+        let private = [sa("93.184.216.34:0"), sa("127.0.0.1:0")];
+        let public = [sa("93.184.216.34:0")];
+        // never checked (a LAN proxy, an explicit private start host): left alone
+        assert!(!super::rebound("proxy.corp.example", &private));
+        super::remember_public("Rebind.Example.");
+        assert!(super::rebound("rebind.example", &private));
+        assert!(super::rebound("REBIND.example.", &[sa("[::ffff:169.254.169.254]:0")]));
+        assert!(!super::rebound("rebind.example", &public));
+    }
+
     use super::*;
 
     #[test]
