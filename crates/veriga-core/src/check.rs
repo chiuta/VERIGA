@@ -112,7 +112,7 @@ impl Shared {
         if self.start_hosts.contains(&key) {
             return false;
         }
-        if let Some(v) = self.priv_cache.lock().unwrap().get(&key) {
+        if let Some(v) = self.priv_cache.lock().unwrap_or_else(|e| e.into_inner()).get(&key) {
             return *v;
         }
         let v = if self.remote_dns {
@@ -120,7 +120,7 @@ impl Shared {
         } else {
             crate::netguard::host_is_private(h, u.port_or_known_default().unwrap_or(80)).await
         };
-        self.priv_cache.lock().unwrap().insert(key, v);
+        self.priv_cache.lock().unwrap_or_else(|e| e.into_inner()).insert(key, v);
         v
     }
 

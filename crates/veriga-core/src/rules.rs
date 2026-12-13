@@ -363,7 +363,9 @@ pub fn analyze(occs: &[Occurrence], lang: &str) -> Vec<Finding> {
             if www != canon_www
                 && let Ok(mut p) = Url::parse(&o.url)
             {
-                let h = p.host_str().unwrap().to_ascii_lowercase();
+                let Some(h) = p.host_str().map(str::to_ascii_lowercase) else {
+                    continue;
+                };
                 let nh = if canon_www {
                     format!("www.{}", h.trim_start_matches("www."))
                 } else {

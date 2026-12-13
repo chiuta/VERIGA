@@ -294,9 +294,10 @@ pub fn parse_start(s: &str) -> Result<Url> {
         && !host_only.eq_ignore_ascii_case("localhost")
         && !host_only.starts_with('[')
     {
-        return Err(anyhow!(
-            "„{s}” nu e nici fișier/director existent, nici URL (ex.: https://exemplu.ro)"
-        ));
+        return Err(anyhow!(trf!(
+            "„{s}” nu e nici fișier/director existent, nici URL (ex.: https://exemplu.ro)",
+            "“{s}” is neither an existing file/directory nor a URL (e.g. https://example.com)"
+        )));
     }
     // Fără schemă: presupunem https.
     Url::parse(&format!("https://{s}"))
@@ -412,6 +413,13 @@ pub fn truncate_chars(s: &str, n: usize) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bare_word_start_is_rejected_with_clear_error() {
+        let e = parse_start("sitee").unwrap_err().to_string();
+        assert!(e.contains("sitee"));
+        assert!(parse_start("   ").is_err());
+    }
 
     #[test]
     fn normalizes_fragment() {

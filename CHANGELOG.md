@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/) · versionare [
 
 ## [Nepublicat / Unreleased]
 
+### Îmbunătățit
+- Robustețe: sortarea paginilor după scor nu mai poate intra în panică (`total_cmp`), un mutex otrăvit nu mai oprește verificarea (`priv_cache`), normalizarea www/non-www sare peste URL-uri fără gazdă, iar `htaccess_rules` refuză sugestii cu spații sau caractere de control (teste noi).
+- Mesajul „nici fișier, nici URL” este acum și în engleză.
+
 ### Securitate
 - DNS rebinding închis la conectare: un nume verificat ca public și apoi re-rezolvat de clientul HTTP la o adresă privată (ex. 203.0.113.9 apoi 127.0.0.1) este refuzat la conectare (`GuardedResolver`, `Skipped`). PoC local înainte: serviciul intern a primit cererea; după: nicio cerere. Test: `netguard::tests::a_name_checked_as_public_may_not_connect_to_a_private_address`.
 

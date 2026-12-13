@@ -149,7 +149,7 @@ pub fn health_map(s: &Session) -> Vec<PageHealth> {
     v.sort_by(|a, b| {
         b.broken
             .cmp(&a.broken)
-            .then(a.score.partial_cmp(&b.score).unwrap())
+            .then(a.score.total_cmp(&b.score))
     });
     v
 }
@@ -890,10 +890,11 @@ pub fn hits_csv(h: &[Hit404]) -> String {
 /// Reguli `Redirect 301` pentru Apache din 404-urile cu sugestie.
 pub fn htaccess_rules(h: &[Hit404]) -> String {
     let mut o = String::from("# generat de VERIGA — verificați înainte de a folosi\n");
-    for x in h.iter().filter(|x| x.suggestion.is_some()) {
+    for x in h.iter() {
+        let Some(sug) = x.suggestion.as_deref() else { continue };
         let p = x.path.split('?').next().unwrap_or(&x.path);
-        if p.chars().all(|c| c.is_ascii_graphic()) && !p.contains(' ') {
-            let _ = writeln!(o, "Redirect 301 {} {}", p, x.suggestion.as_deref().unwrap());
+        if p.chars().all(|c| c.is_ascii_graphic()) && !sug.chars().any(|c| c.is_whitespace() || c.is_control()) {
+            let _ = writeln!(o, "Redirect 301 {} {}", p, sug);
         }
     }
     o
@@ -909,6 +910,27 @@ pub fn default_paths(dir: &Path) -> (PathBuf, PathBuf, PathBuf) {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn htaccess_skips_missing_or_unsafe_suggestions() {
+        let mk = |path: &str, sug: Option<&str>| Hit404 {
+            path: path.into(),
+            count: 1,
+            last: String::new(),
+            referers: vec![],
+            suggestion: sug.map(String::from),
+        };
+        let out = htaccess_rules(&[
+            mk("/vechi", Some("/nou")),
+            mk("/fara", None),
+            mk("/x", Some("/a b")),
+            mk("/y", Some("/a\nRedirect 301 / http://evil")),
+        ]);
+        assert!(out.contains("Redirect 301 /vechi /nou"));
+        assert!(!out.contains("/fara"));
+        assert!(!out.contains("/a b"));
+        assert!(!out.contains("evil"));
+    }
     use super::*;
 
     #[test]
