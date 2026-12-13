@@ -9,8 +9,8 @@
  * Requires PHP:      7.4
  * Author:            Alexio (Alexandru-Ionuț Chiuță)
  * Author URI:        https://trom.tf
- * License:           MIT
- * License URI:       https://opensource.org/licenses/MIT
+ * License:           Apache-2.0
+ * License URI:       https://www.apache.org/licenses/LICENSE-2.0
  * Text Domain:       veriga-link-checker
  * Domain Path:       /languages
  *

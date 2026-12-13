@@ -6,7 +6,7 @@ Tested up to: 7.1.4
 Requires PHP: 7.4
 Stable tag: 1.5.1
 License: Apache-2.0
-License URI: https://opensource.org/licenses/MIT
+License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 Link checker (Xenu replica) inside the WordPress admin, plus an optional scheduled server-side check with e-mail reports. Trade-free: no SaaS, no tracking.
 
