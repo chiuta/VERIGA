@@ -206,4 +206,5 @@ Verificări rulate local (18 dec. 2026):
 
 - `cargo fmt --check`: ok (după `cargo fmt`). `cargo clippy -j1 -- -D warnings`: ok. `cargo test -j1`: ok (toate suitele trec). Comenzile au rulat cu toolchain-ul `stable` (rustc/cargo 1.97.0).
 - `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- Pagina de prezentare (`index.html`, nu aplicația `web/veriga.html`): scoruri Lighthouse 12.8.2 măsurate la 18 dec. 2026 pe un server local, fără compresie, cu emulare mobilă și rețea 4G încetinită: performanță 72, accesibilitate 100, bune practici 100, SEO 92. Dialogul „Calitate și securitate” se deschide cu `index.html?calitate` sau `#calitate` și arată aceste scoruri împreună cu verificări făcute chiar în browserul tău.
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
