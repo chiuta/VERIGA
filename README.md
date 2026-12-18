@@ -204,6 +204,6 @@ Web tests: `cd web/tests && npm install && npx playwright install chromium && np
 
 Verificări rulate local (18 dec. 2026):
 
-- cargo fmt --check: eșuat (diferențe de formatare în crates/veriga-core/src/netguard.rs, necorectate aici); clippy și test: nerulate (depășire de timp în mediul de verificare).
+- `cargo fmt --check`: ok (după `cargo fmt`). `cargo clippy -j1 -- -D warnings`: ok. `cargo test -j1`: ok (toate suitele trec). Comenzile au rulat cu toolchain-ul `stable` (rustc/cargo 1.97.0).
 - `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
 - Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
