@@ -148,7 +148,8 @@ impl reqwest::dns::Resolve for GuardedResolver {
                 return Err(Box::new(std::io::Error::new(
                     std::io::ErrorKind::PermissionDenied,
                     REBIND_BLOCKED,
-                )) as Box<dyn std::error::Error + Send + Sync>);
+                ))
+                    as Box<dyn std::error::Error + Send + Sync>);
             }
             Ok(Box::new(addrs.into_iter()) as reqwest::dns::Addrs)
         })
@@ -166,7 +167,10 @@ mod tests {
         assert!(!super::rebound("proxy.corp.example", &private));
         super::remember_public("Rebind.Example.");
         assert!(super::rebound("rebind.example", &private));
-        assert!(super::rebound("REBIND.example.", &[sa("[::ffff:169.254.169.254]:0")]));
+        assert!(super::rebound(
+            "REBIND.example.",
+            &[sa("[::ffff:169.254.169.254]:0")]
+        ));
         assert!(!super::rebound("rebind.example", &public));
     }
 
