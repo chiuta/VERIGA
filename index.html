@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ro">
+<html lang="ro" data-fff-hash="7cd8618ef963cfd20c3338ae887fe31d39036c06d8fd3f9680c839c0b786c447">
 <head>
 <meta charset="utf-8">
   <meta name="last-updated" content="2026-11-22">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HCzt/jCBXELb/HdvTudfZ0FnTwUYxRlfhJyx03/+A8U=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-jbKWqIpQp2eTNtovl54tI1IB1HZOZSr5LNlCG4UBmP0=' 'sha256-NBwTLIRsvEokLqbswZcDcXL8s1te+PgKOucIpxTj83M='; style-src 'sha256-ASUL5tty9nVyZUUNlFoyCdIquMVSEhUM7KeZTUTmUsQ=' 'sha256-z2JxPyF/jyW0fz37hF1/xDqeXaRXIpmbrwFCB2n6HT8='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-4gFenDZ2yGd/HWVOIFQZ0+GuQf8reHaAqoWXMUCUW4w=' 'sha256-JP6fzqkmnJcvzj8Km2VdBVxfFi/KpkbFaZMAV2LpRNI='; style-src 'sha256-z2JxPyF/jyW0fz37hF1/xDqeXaRXIpmbrwFCB2n6HT8=' 'sha256-z1/JD9/JzUrTkQSCtN+rstzyQJIhce2RVdCjzPeVXRs='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; upgrade-insecure-requests">
 <!--fff:kit:start v=1 modules=core,store,view,a11y,share-->
 <meta name="fff-app" content="veriga">
 <meta name="fff-modules" content="core,store,view,a11y,share">
@@ -30,7 +30,7 @@
 .fff-dlg p.fff-mut{color:var(--_mut)}
 .fff-dlg .fff-sm{font-size:.85rem}
 .fff-dlg .fff-lead{font-size:1.05rem}
-.fff-dlg .fff-sec{border-top:1px solid var(--_line);padding-top:12px;margin-top:12px}
+.fff-dlg .fff-sec{display:block;border-top:1px solid var(--_line);padding-top:12px;margin-top:12px}
 .fff-dlg .fff-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;overflow-wrap:break-word;overflow-wrap:anywhere}
 .fff-dlg .fff-break{word-break:break-all}
 .fff-dlg code{background:none;border:0;padding:0;color:inherit}
@@ -98,6 +98,11 @@ html.fff-no-flexgap .fff-dlg .fff-row{margin:0 -8px 0 0}
 html.fff-no-flexgap .fff-dlg .fff-field>*+*{margin-top:2px}
 html.fff-no-flexgap .fff-toasts>*+*,html.fff-no-flexgap .fff-toast-reg>*+*{margin-top:8px}
 html.fff-no-flexgap .fff-toast>*+*{margin-left:10px}
+/* «Buy Me a Coffee» (#tf-donate, pus de aplicații): ascuns până îl arată FFF.donate (core, 1.8.2); fără JS rămâne vizibil. Clasa fff-donate se pune pe <html> din prima clipă. */
+html.fff-donate #tf-donate{transition:opacity .45s ease}
+html.fff-donate #tf-donate:not(.tf-on){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+@media (prefers-reduced-motion:reduce){html.fff-donate #tf-donate,html.fff-donate #tf-donate:not(.tf-on){transition:none}}
+@media print{html.fff-donate #tf-donate{display:none}}
 /* fff-kit · FFF.view — antete de tabel fixe + bară de zoom. Regulile cu :where() au specificitate 0: stilul aplicației le bate oricând. */
 :where(:root:not([data-fff-viewoff]) table:not([role=presentation]):not([role=none]) > thead > tr > th,
        :root:not([data-fff-viewoff]) table:not([role=presentation]):not([role=none]) > thead > tr > td,
@@ -211,7 +216,7 @@ html.fff-no-flexgap .fff-a11y-rw{margin:8px -8px 0 0}
 @media (prefers-reduced-motion:reduce){.fff-share,.fff-share-btn{transition:none}}
 @media print{.fff-share{display:none!important}}
 html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margin-top:6px}</style>
-<script id="fff-compat">/* fff-compat 1.8.0 — ES5, rulează înaintea kitului */
+<script id="fff-compat">/* fff-compat 1.8.3 — ES5, rulează înaintea kitului */
 /* fff-kit · compat — strat de compatibilitate cu browsere mai vechi.
  * ES5 pur (fără let/const/săgeți/șabloane, fără sintaxă nouă): rulează ca script separat, ÎNAINTEA restului kitului, ca să poată
  * semnala problema și în browsere care nu pot rula kitul. Fără rețea, fără eval/new Function, fără stiluri inline (doar CSSOM).
@@ -903,7 +908,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 })(window, document);
 </script>
 <script type="module" id="fff-imp">window.__fffImp=function(u){return import(u)};</script>
-<script id="fff-kit">/* fff-kit 1.8.0 */
+<script id="fff-kit">/* fff-kit 1.8.3 */
 /* ---- fff-kit/core ---- */
 /* fff-kit · core · v1.2.0 — fără rețea, fără dependențe. Definește window.FFF. */
 (function () {
@@ -950,8 +955,10 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
   }
   try {
     if (window.top !== window.self) {
-      var __cross = false;
-      try { void window.top.location.href; } catch (e) { __cross = true; }
+      /* 1.8.3: se verifică FIECARE strămoș, nu doar `top`: un cadru străin aflat între două pagini de aceeași origine
+         (top de aceeași origine → cadru străin → aplicație) rămânea nevăzut. */
+      var __cross = false, __w = window, __n = 0;
+      try { while (__w !== __w.parent && __n++ < 64) { __w = __w.parent; void __w.location.href; } } catch (e) { __cross = true; }
       if (__cross) {
         document.documentElement.style.display = 'none';   // ascuns până când mesajul e gata (nimic din aplicație nu rămâne vizibil)
         try { window.top.location = window.self.location.href; } catch (e2) {}
@@ -959,7 +966,51 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
       }
     }
   } catch (e3) {}
-  var KIT_VERSION = '1.8.0';
+  /* ---------- stocare indisponibilă → stocare în memorie (1.8.1) ----------
+   * Cu „blochează toate cookie-urile / datele site-urilor”, într-un WebView fără DOM storage sau într-un iframe fără allow-same-origin,
+   * `window.localStorage` aruncă SecurityError (sau lipsește), iar o aplicație care îl folosește direct se oprea la pornire (pagină goală).
+   * Punem în loc o stocare doar în memorie (dispare la închiderea paginii), cu aceeași interfață — inclusiv `localStorage.cheie = valoare`,
+   * `in`, `delete`, `Object.keys` când există Proxy. Nu atinge o stocare care funcționează. `FFF.storageVolatile` devine true.
+   * Pentru `localStorage`, modulele kitului (FFF.store, observatorul de chei, copia de siguranță) lucrează pe aceeași memorie: vezi `memShim` mai jos. */
+  var memShim = null;
+  (function () {
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      var bad = false;
+      try { var s0 = window[name]; if (!s0 || typeof s0.getItem !== 'function') bad = true; else s0.getItem('fff.__probe'); } catch (e) { bad = true; }
+      if (!bad) return;
+      var has = Object.prototype.hasOwnProperty, data = {};
+      var api = {
+        getItem: function (k) { k = String(k); return has.call(data, k) ? data[k] : null; },
+        setItem: function (k, v) { data[String(k)] = String(v); },
+        removeItem: function (k) { delete data[String(k)]; },
+        clear: function () { data = {}; },
+        key: function (i) { var ks = Object.keys(data); i = +i; return i >= 0 && i < ks.length ? ks[i] : null; }
+      };
+      try { Object.defineProperty(api, 'length', {configurable: true, get: function () { return Object.keys(data).length; }}); } catch (e1) { /* ignorat */ }
+      var store = api;
+      if (typeof Proxy === 'function') {
+        try {
+          store = new Proxy(api, {
+            get: function (t, p) {
+              if (p in t) return t[p];
+              return typeof p === 'string' && has.call(data, p) ? data[p] : undefined;
+            },
+            set: function (t, p, v) { if (typeof p === 'string') data[p] = String(v); return true; },
+            has: function (t, p) { return p in t || (typeof p === 'string' && has.call(data, p)); },
+            deleteProperty: function (t, p) { if (typeof p === 'string') delete data[p]; return true; },
+            ownKeys: function () { return Object.keys(data); },
+            getOwnPropertyDescriptor: function (t, p) { return typeof p === 'string' && has.call(data, p) ? {value: data[p], writable: true, enumerable: true, configurable: true} : undefined; }
+          });
+        } catch (e2) { store = api; }
+      }
+      try { Object.defineProperty(window, name, {configurable: true, enumerable: true, get: function () { return store; }}); }
+      catch (e3) { try { window[name] = store; } catch (e4) { /* ignorat */ } }
+      (window.FFF = window.FFF || {}).storageVolatile = true;
+      if (name === 'localStorage') memShim = {api: api};
+      try { if (window.console && console.warn) console.warn('[fff] ' + name + ' indisponibil în acest browser: modificările se păstrează doar până la închiderea paginii'); } catch (e5) { /* ignorat */ }
+    });
+  })();
+  var KIT_VERSION = '1.8.3';
   var F = (window.FFF = window.FFF || {});
   if (F.core && F.core.version) return; // idempotent la dublă încărcare
   var SUP = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'hu', 'de'];
@@ -1054,6 +1105,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
   var LS = null;
   try { LS = window.localStorage; } catch (e) { LS = null; }
   var P = window.Storage ? window.Storage.prototype : null;
+  if (memShim) P = memShim.api;   // stocare în memorie: observatorul și freeze() lucrează pe metodele ei, nu pe cele ale Storage.prototype (care nu se aplică pe ea)
   var origGet = P && P.getItem, origSet = P && P.setItem, origRem = P && P.removeItem, origClr = P && P.clear;
 
   F.lang = function () {
@@ -1246,7 +1298,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
     frozen: function () { return frozen; },
     forget: function (k) { if (observing) untrack(k); },
     remember: function (k) { if (observing) track(k); },
-    available: function () { return lsOk(); },
+    available: function () { return lsOk() && !memShim; },   // „disponibilă” = durabilă: pe stocarea în memorie întoarce false (vezi FFF.storageVolatile)
     observing: function () { return observing; }
   };
   F.store = store;
@@ -1336,6 +1388,132 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
       i.click();
     });
   };
+
+  /* ---------- «Buy Me a Coffee» discret (kit 1.8.2) ----------
+   * Butonul de susținere (#tf-donate, pus de fiecare aplicație) nu mai stă pe ecran tot timpul: apare abia după câteva minute de utilizare ACTIVĂ
+   * (pagina vizibilă și o acțiune a utilizatorului în ultimele 30 s), într-un colț liber (nu acoperă alte elemente fixe, butoane, câmpuri sau text),
+   * rămâne ~20 s (cât timp e deasupra lui mouse-ul sau focusul nu dispare), mai revine după alte câteva minute de utilizare (cel mult de 3 ori pe vizită,
+   * cel mult o dată la 6 ore) și, după un clic pe el dispare până a doua zi (ora locală), apoi reapare după alte câteva minute de utilizare. Nu se arată în ferestre modale, cât scrii într-un câmp, în kiosk/încorporat.
+   * Starea se ține în FFF.store (cheia «donate»: ultima afișare și amânarea). <meta name="fff-donate" content="off"> păstrează comportamentul vechi (mereu vizibil);
+   * content="<secunde>" schimbă pragul (implicit 180). ?donate=1 îl arată imediat (previzualizare). API: FFF.donate.{show, hide, state}. */
+  (function () {
+    var de = doc.documentElement, Q = location.search || '', SHOW_S = 180, VIS_S = 20, AGAIN_S = 600, MAX = 3, GAP = 6 * 3600e3;
+    var acc = 0, last = Date.now(), shown = 0, nextAt = SHOW_S, hideT = 0, hov = false, busy = 0, active = false, tick = 0, el = null, off = false;
+    function nextDay() { var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }      // începutul zilei următoare (ora locală)
+    function sget() { try { return F.store && F.store.get ? (F.store.get('donate', null) || {}) : {}; } catch (e) { return {}; } }
+    function sset(o) { try { if (F.store && F.store.set) F.store.set('donate', o); } catch (e) { /* ignorat */ } }
+    de.classList.add('fff-donate');                         // ascuns din prima desenare; fără JS rămâne vizibil ca înainte
+    if (/[?&](kiosk|embed|nodonate)=(1|true)\b/.test(Q)) { var nop = function () { return false; }; F.donate = {show: nop, hide: nop, state: function () { return {active: false, visible: false}; }, _tick: nop, _set: nop}; return; }
+    function metaV() { return (meta('fff-donate') || '').trim().toLowerCase(); }
+    function node() { return el && el.isConnected !== false && doc.contains(el) ? el : (el = doc.getElementById('tf-donate')); }
+    function blocked() {
+      try {
+        if (doc.querySelector('dialog[open], [aria-modal="true"]:not([hidden]), .fff-a11y-panel')) return true;
+        var a = doc.activeElement, t = a && a.tagName;
+        return !!(a && (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || a.isContentEditable));
+      } catch (e) { return false; }
+    }
+    function occupied(h) {
+      if (!h || h === doc.body || h === de) return false;
+      if (h.closest && h.closest('#tf-donate')) return false;
+      if (h.closest && h.closest('a,button,input,select,textarea,summary,label,canvas,video,iframe,img,svg,[role=button],[role=link],[role=tab],[tabindex]')) return true;
+      for (var n = h.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true;
+      return false;
+    }
+    function hits(r, vw, vh) {
+      // grilă deasă (pas ~10 px) pe dreptunghiul mărit cu 6 px: un rând de text sau un buton mic nu trebuie să scape printre puncte
+      var pad = 6, x0 = Math.max(0, r.left - pad), x1 = Math.min(vw - 1, r.right + pad), y0 = Math.max(0, r.top - pad), y1 = Math.min(vh - 1, r.bottom + pad);
+      if (r.left < 0 || r.top < 0 || r.right > vw || r.bottom > vh) return true;
+      var nx = Math.max(2, Math.ceil((x1 - x0) / 10)), ny = Math.max(2, Math.ceil((y1 - y0) / 10)), i, j;
+      for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) {
+        if (occupied(doc.elementFromPoint(x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny))) return true;
+      }
+      return false;
+    }
+    function obstacles(self, vw, vh) {
+      var out = [], all = doc.body ? doc.body.getElementsByTagName('*') : [], n = Math.min(all.length, 6000), i;
+      for (i = 0; i < n; i++) {
+        var e = all[i];
+        if (e === self || (self && self.contains(e)) || e.offsetParent !== null) {
+          if (!(e !== self && /^(HEADER|NAV|ASIDE|FOOTER)$/.test(e.tagName) && e.offsetParent !== null)) continue;
+        }
+        var cs = getComputedStyle(e);
+        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.05 || parseInt(cs.zIndex, 10) < 0) continue;
+        var r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) continue;
+        if (r.width >= vw * 0.9 && r.height >= vh * 0.9) continue;     // pânză/strat de fundal, nu un obstacol
+        out.push(r);
+      }
+      return out;
+    }
+    function place(e) {
+      var vw = doc.documentElement.clientWidth || innerWidth, vh = innerHeight, cls = ['tf-br', 'tf-bl', 'tf-tr', 'tf-tl'], k, c, m = 6, keep = e.className, keepB = e.style.bottom, keepT = e.style.top;
+      var obs = obstacles(e, vw, vh), prefer = (/\btf-(br|bl|tr|tl)\b/.exec(keep) || [0, 'br'])[1], order = [prefer].concat(['br', 'bl', 'tr', 'tl'].filter(function (x) { return x !== prefer; }));
+      e.classList.add('tf-fx');
+      for (c = 0; c < order.length; c++) {
+        cls.forEach(function (x) { e.classList.remove(x); }); e.classList.add('tf-' + order[c]);
+        var bottomSide = order[c].charAt(0) === 'b';
+        for (k = 0; k < 4; k++) {
+          var off2 = k * 52;
+          if (bottomSide) { e.style.top = ''; e.style.bottom = off2 ? 'calc(' + (12 + off2) + 'px + env(safe-area-inset-bottom,0px))' : ''; }
+          else { e.style.bottom = ''; e.style.top = off2 ? (12 + off2) + 'px' : ''; }
+          var r = e.getBoundingClientRect(), bad = r.width < 2 || r.left < 0 || r.right > vw || r.top < 0 || r.bottom > vh;
+          for (var j = 0; !bad && j < obs.length; j++) { var o = obs[j]; if (r.left < o.right + m && r.right > o.left - m && r.top < o.bottom + m && r.bottom > o.top - m) bad = true; }
+          if (!bad && !hits(r, vw, vh)) return true;
+        }
+      }
+      e.className = keep; e.style.bottom = keepB; e.style.top = keepT;
+      return false;
+    }
+    function hide() { clearTimeout(hideT); var e = node(); if (e) e.classList.remove('tf-on'); }
+    function arm() { clearTimeout(hideT); hideT = setTimeout(function () { if (hov) return arm(); hide(); }, (hov ? 6 : VIS_S) * 1000); }
+    function reveal(force) {
+      var e = node(); if (!e) return false;
+      if (!force && blocked()) return false;
+      var inflow = getComputedStyle(e).position !== 'fixed' && !e.classList.contains('tf-fx');
+      if (!inflow && !place(e)) return false;
+      e.classList.add('tf-on'); shown++; sset({l: Date.now(), x: sget().x || 0});
+      if (!inflow) arm();
+      return true;
+    }
+    function bind(e) {
+      if (e.__fffD) return; e.__fffD = 1;
+      e.addEventListener('mouseenter', function () { hov = true; });
+      e.addEventListener('mouseleave', function () { hov = false; });
+      e.addEventListener('focusin', function () { hov = true; });
+      e.addEventListener('focusout', function () { hov = false; });
+      e.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('a') : null; if (a) { sset({l: Date.now(), x: nextDay()}); hide(); } });
+    }
+    function step() {
+      var e = node(); if (!e) return;
+      bind(e);
+      if (de.classList.contains('fff-donate') === false) return;
+      if (doc.hidden || Date.now() - last > 30000) return;
+      acc++;
+      if (acc >= nextAt && !e.classList.contains('tf-on')) {
+        var st = sget();
+        if ((st.x && st.x > Date.now()) || (st.l && Date.now() - st.l < GAP && !(st.x && st.x <= Date.now())) || shown >= MAX) { if (shown >= MAX || (st.x && st.x > Date.now())) { clearInterval(tick); tick = 0; } else nextAt = acc + 600; return; }
+        if (reveal(false)) nextAt = acc + AGAIN_S; else nextAt = acc + 12;     // blocat/fără loc liber: se reîncearcă curând
+      }
+    }
+    function start() {
+      var v = metaV();
+      if (v === 'off' || v === '0' || v === 'false') { off = true; de.classList.remove('fff-donate'); return; }
+      if (/^\d+$/.test(v)) { SHOW_S = Math.max(5, +v); nextAt = SHOW_S; }
+      if (/[?&]donate=1\b/.test(Q)) { SHOW_S = nextAt = 2; }
+      var mark = function () { last = Date.now(); };
+      ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart', 'mousemove'].forEach(function (ev) { doc.addEventListener(ev, mark, {passive: true, capture: true}); });
+      window.addEventListener('resize', function () { var e = node(); if (e && e.classList.contains('tf-on') && getComputedStyle(e).position === 'fixed' && !place(e)) hide(); });
+      tick = setInterval(step, 1000);
+    }
+    F.donate = {
+      show: function () { return reveal(true); }, hide: hide,
+      state: function () { return {active: !off, seconds: acc, next: nextAt, shown: shown, visible: !!(node() && node().classList.contains('tf-on')), store: sget()}; },
+      _tick: step, _set: function (o) { if (o && o.acc != null) acc = o.acc; if (o && o.last != null) last = o.last; if (o && o.next != null) nextAt = o.next; }
+    };
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, {once: true}); else start();
+  })();
 
   /* ---------- instalare PWA (doar reținem evenimentul, nu îl blocăm) ---------- */
   var core = F.core = {
@@ -1581,7 +1759,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
       } catch (e) { /* ignorat */ }
     }
   }
-  /* Corecția are două căi, ambele fără element <style> nou (un `style-src` strict, doar pe hash-uri, îl blochează și îl raportează ca încălcare CSP):
+  /* Corecția are două căi, ambele fără un element nou de tip style (un `style-src` strict, doar pe hash-uri, îl blochează și îl raportează ca încălcare CSP):
    *  1) foaie CONSTRUIBILĂ (adoptedStyleSheets: Chrome 73+, Firefox 101+, Safari 16.4+) cu copiile regulilor; vine după toate foile paginii, deci bate regulile aplicației;
    *  2) în browserele mai vechi, regulile existente se rescriu PE LOC prin CSSOM (rule.style.setProperty — permis de CSP): valoarea învelită cu --fff-zinv e identică cu
    *     originalul la zoom 1 (var(--fff-zinv,1)), deci nu trebuie restaurată, iar cascada rămâne neatinsă. */
@@ -2383,7 +2561,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 /* ---- fff-kit/share ---- */
 /* fff-kit · FFF.share — bară verticală de distribuire pe rețele sociale, pe marginea din STÂNGA, centrată pe verticală.
  * Fără scripturi sau pixeli de la rețele: fiecare buton e un simplu link către adresa oficială de „share”, deschis doar la clic (target=_blank, rel=noopener noreferrer);
- * pe telefon apare și „Distribuie…” din sistem (navigator.share). Nu trimite nimic înainte de clic și nu reține nimic în afară de starea strânsă/desfăcută (fff.<slug>.share).
+ * pe telefon apare și „Distribuie…” din sistem (navigator.share). Nu trimite nimic înainte de clic și nu reține nimic în afară de starea strânsă/desfăcută (fff.<slug>.share). Implicit este STRÂNSĂ pe orice ecran (desktop, tabletă, telefon): un singur buton mic; alegerea utilizatorului (desfăcută) se păstrează.
  * Distribuie adresa canonică a aplicației (<link rel=canonical> / og:url, altfel adresa paginii, altfel https://chiuta.ro/) și titlul paginii.
  * Elementul stă sub <html> (ca FFF.a11y) și compensează zoom-ul paginii (FFF.view) prin --fff-zinv. Nu apare în iframe, în modul chioșc/încorporat (?kiosk=1, ?embed=1, ?noshare=1),
  * la tipărire și în browsere automatizate (navigator.webdriver; se forțează cu ?fffshare=1). Se oprește cu <meta name="fff-share" content="off">.
@@ -2482,7 +2660,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
     tog.appendChild(collapsed ? svg('M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4', 'stroke') : svg('M15 6l-6 6 6 6', 'stroke'));
     root.classList.toggle('fff-share-closed', collapsed); labels();
   }
-  function load() { try { var R = RAW(), v = R ? R.get(KEY()) : null; if (v === '1') collapsed = true; else if (v === '0') collapsed = false; else collapsed = (innerHeight || 800) < 520; } catch (e) { /* ignorat */ } }
+  function load() { try { var R = RAW(), v = R ? R.get(KEY()) : null; if (v === '1') collapsed = true; else if (v === '0') collapsed = false; else collapsed = true; } catch (e) { /* ignorat */ } }
   function save() { try { var R = RAW(); if (R) R.set(KEY(), collapsed ? '1' : '0'); } catch (e) { /* ignorat */ } }
   function zoomFix() { if (!root) return; var z = parseFloat(de.style.zoom); root.style.zoom = (z && Math.abs(z - 1) > 0.005) ? String(Math.round(1e4 / z) / 1e4) : ''; }
   function wake() { if (!root) return; root.classList.remove('fff-share-idle'); clearTimeout(idleT); idleT = setTimeout(function () { if (root) root.classList.add('fff-share-idle'); }, 5000); }
@@ -2515,6 +2693,9 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 </script>
 <script type="application/json" id="fff-i18n">{"view":{"ro":{"bar":"Zoom și dimensiunea textului","in":"Mărește","out":"Micșorează","fit":"Zoom automat","zoom":"Zoom"},"en":{"bar":"Zoom and text size","in":"Zoom in","out":"Zoom out","fit":"Automatic zoom","zoom":"Zoom"},"fr":{"bar":"Zoom et taille du texte","in":"Agrandir","out":"Réduire","fit":"Zoom automatique","zoom":"Zoom"},"it":{"bar":"Zoom e dimensione del testo","in":"Ingrandisci","out":"Riduci","fit":"Zoom automatico","zoom":"Zoom"},"es":{"bar":"Zoom y tamaño del texto","in":"Ampliar","out":"Reducir","fit":"Zoom automático","zoom":"Zoom"},"pt":{"bar":"Zoom e tamanho do texto","in":"Ampliar","out":"Reduzir","fit":"Zoom automático","zoom":"Zoom"},"de":{"bar":"Zoom und Textgröße","in":"Vergrößern","out":"Verkleinern","fit":"Automatischer Zoom","zoom":"Zoom"},"hu":{"bar":"Nagyítás és szövegméret","in":"Nagyítás","out":"Kicsinyítés","fit":"Automatikus nagyítás","zoom":"Nagyítás"}},"a11y":{"ro":{"skip":"Sari la conținut","btn":"Accesibilitate","up":"Înapoi sus","t":"Opțiuni de accesibilitate","sz":"Mărimea textului","sm":"Mai mic","lg":"Mai mare","pc":"{n}%","hc":"Contrast ridicat","rm":"Fără animații","rf":"Text lizibil (spațiere mărită)","ul":"Linkuri subliniate, focus accentuat","tts":"🔊 Citește textul","tts2":"■ Oprește citirea","tth":"Citește textul selectat sau pe cel vizibil pe ecran.","tt0":"Citirea cu voce nu e disponibilă în acest browser.","ttn":"Nu am găsit text de citit pe ecran.","rs":"Resetează tot","cl":"Închide"},"en":{"skip":"Skip to content","btn":"Accessibility","up":"Back to top","t":"Accessibility options","sz":"Text size","sm":"Smaller","lg":"Larger","pc":"{n}%","hc":"High contrast","rm":"No animations","rf":"Readable text (wider spacing)","ul":"Underlined links, strong focus","tts":"🔊 Read the text","tts2":"■ Stop reading","tth":"Reads the selected text, or the text visible on screen.","tt0":"Speech is not available in this browser.","ttn":"No text to read on screen.","rs":"Reset all","cl":"Close"},"fr":{"skip":"Aller au contenu","btn":"Accessibilité","up":"Retour en haut","t":"Options d’accessibilité","sz":"Taille du texte","sm":"Plus petit","lg":"Plus grand","pc":"{n}%","hc":"Contraste élevé","rm":"Sans animations","rf":"Texte lisible (espacement élargi)","ul":"Liens soulignés, focus renforcé","tts":"🔊 Lire le texte","tts2":"■ Arrêter la lecture","tth":"Lit le texte sélectionné ou celui visible à l’écran.","tt0":"La lecture vocale n’est pas disponible dans ce navigateur.","ttn":"Aucun texte à lire à l’écran.","rs":"Tout réinitialiser","cl":"Fermer"},"it":{"skip":"Vai al contenuto","btn":"Accessibilità","up":"Torna su","t":"Opzioni di accessibilità","sz":"Dimensione del testo","sm":"Più piccolo","lg":"Più grande","pc":"{n}%","hc":"Contrasto elevato","rm":"Senza animazioni","rf":"Testo leggibile (spaziatura ampia)","ul":"Link sottolineati, focus marcato","tts":"🔊 Leggi il testo","tts2":"■ Ferma la lettura","tth":"Legge il testo selezionato o quello visibile sullo schermo.","tt0":"La lettura vocale non è disponibile in questo browser.","ttn":"Nessun testo da leggere sullo schermo.","rs":"Ripristina tutto","cl":"Chiudi"},"es":{"skip":"Saltar al contenido","btn":"Accesibilidad","up":"Volver arriba","t":"Opciones de accesibilidad","sz":"Tamaño del texto","sm":"Más pequeño","lg":"Más grande","pc":"{n}%","hc":"Contraste alto","rm":"Sin animaciones","rf":"Texto legible (espaciado amplio)","ul":"Enlaces subrayados, foco marcado","tts":"🔊 Leer el texto","tts2":"■ Detener la lectura","tth":"Lee el texto seleccionado o el visible en pantalla.","tt0":"La lectura en voz alta no está disponible en este navegador.","ttn":"No hay texto que leer en pantalla.","rs":"Restablecer todo","cl":"Cerrar"},"pt":{"skip":"Saltar para o conteúdo","btn":"Acessibilidade","up":"Voltar ao topo","t":"Opções de acessibilidade","sz":"Tamanho do texto","sm":"Mais pequeno","lg":"Maior","pc":"{n}%","hc":"Contraste elevado","rm":"Sem animações","rf":"Texto legível (espaçamento maior)","ul":"Ligações sublinhadas, foco reforçado","tts":"🔊 Ler o texto","tts2":"■ Parar a leitura","tth":"Lê o texto selecionado ou o visível no ecrã.","tt0":"A leitura em voz alta não está disponível neste navegador.","ttn":"Não há texto para ler no ecrã.","rs":"Repor tudo","cl":"Fechar"},"de":{"skip":"Zum Inhalt springen","btn":"Barrierefreiheit","up":"Nach oben","t":"Barrierefreiheits-Optionen","sz":"Textgröße","sm":"Kleiner","lg":"Größer","pc":"{n} %","hc":"Hoher Kontrast","rm":"Keine Animationen","rf":"Gut lesbarer Text (weiter Abstand)","ul":"Unterstrichene Links, starker Fokus","tts":"🔊 Text vorlesen","tts2":"■ Vorlesen beenden","tth":"Liest den markierten oder den sichtbaren Text vor.","tt0":"Sprachausgabe ist in diesem Browser nicht verfügbar.","ttn":"Kein Text zum Vorlesen auf dem Bildschirm.","rs":"Alles zurücksetzen","cl":"Schließen"},"hu":{"skip":"Ugrás a tartalomra","btn":"Hozzáférhetőség","up":"Vissza a tetejére","t":"Hozzáférhetőségi beállítások","sz":"Szövegméret","sm":"Kisebb","lg":"Nagyobb","pc":"{n}%","hc":"Magas kontraszt","rm":"Animációk nélkül","rf":"Olvasható szöveg (tágabb térköz)","ul":"Aláhúzott linkek, erős fókusz","tts":"🔊 Szöveg felolvasása","tts2":"■ Felolvasás leállítása","tth":"Felolvassa a kijelölt vagy a képernyőn látható szöveget.","tt0":"A hangfelolvasás nem érhető el ebben a böngészőben.","ttn":"Nincs felolvasható szöveg a képernyőn.","rs":"Minden visszaállítása","cl":"Bezárás"}},"share":{"ro":{"bar":"Distribuie pe rețele","share":"Distribuie pe {n}","native":"Distribuie…","copy":"Copiază linkul","copied":"Link copiat","copyfail":"Nu am putut copia linkul","close":"Ascunde butoanele de distribuire","open":"Arată butoanele de distribuire","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"en":{"bar":"Share on social networks","share":"Share on {n}","native":"Share…","copy":"Copy link","copied":"Link copied","copyfail":"Could not copy the link","close":"Hide share buttons","open":"Show share buttons","n_mail":"Email","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"fr":{"bar":"Partager sur les réseaux","share":"Partager sur {n}","native":"Partager…","copy":"Copier le lien","copied":"Lien copié","copyfail":"Impossible de copier le lien","close":"Masquer les boutons de partage","open":"Afficher les boutons de partage","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"it":{"bar":"Condividi sui social","share":"Condividi su {n}","native":"Condividi…","copy":"Copia il link","copied":"Link copiato","copyfail":"Impossibile copiare il link","close":"Nascondi i pulsanti di condivisione","open":"Mostra i pulsanti di condivisione","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"es":{"bar":"Compartir en redes","share":"Compartir en {n}","native":"Compartir…","copy":"Copiar el enlace","copied":"Enlace copiado","copyfail":"No se pudo copiar el enlace","close":"Ocultar los botones de compartir","open":"Mostrar los botones de compartir","n_mail":"Correo electrónico","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"pt":{"bar":"Partilhar nas redes","share":"Partilhar no {n}","native":"Partilhar…","copy":"Copiar a ligação","copied":"Ligação copiada","copyfail":"Não foi possível copiar a ligação","close":"Ocultar os botões de partilha","open":"Mostrar os botões de partilha","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"de":{"bar":"In sozialen Netzwerken teilen","share":"Auf {n} teilen","native":"Teilen…","copy":"Link kopieren","copied":"Link kopiert","copyfail":"Link konnte nicht kopiert werden","close":"Teilen-Schaltflächen ausblenden","open":"Teilen-Schaltflächen anzeigen","n_mail":"E-Mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"hu":{"bar":"Megosztás a közösségi oldalakon","share":"Megosztás: {n}","native":"Megosztás…","copy":"Hivatkozás másolása","copied":"Hivatkozás másolva","copyfail":"A hivatkozás másolása nem sikerült","close":"Megosztó gombok elrejtése","open":"Megosztó gombok megjelenítése","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"}}}</script>
 <!--fff:kit:end-->
+<!--fff:info:start-->
+<script type="application/json" id="fff-info">{"schema":1,"slug":"veriga","name":"VERIGA · verificator de legături / link checker","version":"","updated":"2026-11-22","description":"VERIGA: verificator de legături în Rust, implementare independentă. Găsește legăturile rupte, propune reparația, o verifică live și o aplică cu copie de siguranță și anulare.","egress":[],"permissions":["clipboard","localStorage"],"storageKeys":[],"sizeBytes":394001,"sha256":"7cd8618ef963cfd20c3338ae887fe31d39036c06d8fd3f9680c839c0b786c447","csp":{"present":true,"directives":{"default-src":"'none'","script-src":"sha256×4","style-src":"sha256×2","img-src":"'self' data:","media-src":"'self'","font-src":"'self'","connect-src":"'none'","base-uri":"'none'","form-action":"'none'","manifest-src":"'none'","upgrade-insecure-requests":"''"},"scriptInline":"hash","connect":"'none'"},"features":{"export":true,"import":false,"i18n":["fr","it","es","pt","hu","de"],"pwa":{"manifest":false,"serviceWorker":false},"modules":["core","store","view","a11y","share"]},"kit":{"version":"1.8.3","modules":["core","store","view","a11y","share"]},"selfSerializing":false}</script>
+<!--fff:info:end-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="VERIGA: verificator de legături în Rust, implementare independentă. Găsește legăturile rupte, propune reparația, o verifică live și o aplică cu copie de siguranță și anulare.">
 <meta property="og:title" content="VERIGA · verificator de legături">

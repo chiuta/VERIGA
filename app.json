@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "veriga",
+  "name": "VERIGA · verificator de legături / link checker",
+  "version": "",
+  "updated": "2026-11-22",
+  "description": "VERIGA: verificator de legături în Rust, implementare independentă. Găsește legăturile rupte, propune reparația, o verifică live și o aplică cu copie de siguranță și anulare.",
+  "egress": [],
+  "permissions": [
+    "clipboard",
+    "localStorage"
+  ],
+  "storageKeys": [],
+  "sizeBytes": 394001,
+  "sha256": "7cd8618ef963cfd20c3338ae887fe31d39036c06d8fd3f9680c839c0b786c447",
+  "csp": {
+    "present": true,
+    "directives": {
+      "default-src": "'none'",
+      "script-src": "sha256×4",
+      "style-src": "sha256×2",
+      "img-src": "'self' data:",
+      "media-src": "'self'",
+      "font-src": "'self'",
+      "connect-src": "'none'",
+      "base-uri": "'none'",
+      "form-action": "'none'",
+      "manifest-src": "'none'",
+      "upgrade-insecure-requests": "''"
+    },
+    "scriptInline": "hash",
+    "connect": "'none'"
+  },
+  "features": {
+    "export": true,
+    "import": false,
+    "i18n": [
+      "fr",
+      "it",
+      "es",
+      "pt",
+      "hu",
+      "de"
+    ],
+    "pwa": {
+      "manifest": false,
+      "serviceWorker": false
+    },
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "kit": {
+    "version": "1.8.3",
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "selfSerializing": false
+}
