@@ -199,3 +199,11 @@ VERIGA processes untrusted content (web pages, exported files, configuration fil
 | Supply chain | `LICENSE` (Apache-2.0), `SECURITY.md`, `deny.toml`, Dependabot, releases with SHA-256 sums and a provenance attestation (Sigstore/SLSA), no third-party actions in publishing |
 
 Web tests: `cd web/tests && npm install && npx playwright install chromium && npm test`. After any change to `veriga.html`: `python3 web/stamp-csp.py web/veriga.html`.
+
+## Calitate și securitate
+
+Verificări rulate local (18 dec. 2026):
+
+- cargo fmt --check: eșuat (diferențe de formatare în crates/veriga-core/src/netguard.rs, necorectate aici); clippy și test: nerulate (depășire de timp în mediul de verificare).
+- `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
