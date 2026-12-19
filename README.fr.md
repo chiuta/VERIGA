@@ -196,3 +196,20 @@ VERIGA traite du contenu non fiable (pages web, fichiers exportés, fichiers de 
 | Chaîne d'approvisionnement | `LICENSE` (Apache-2.0), `SECURITY.md`, `deny.toml`, Dependabot, publications avec sommes SHA-256 et attestation de provenance (Sigstore/SLSA), aucune action tierce dans la publication |
 
 Tests web : `cd web/tests && npm install && npx playwright install chromium && npm test`. Après toute modification de `veriga.html` : `python3 web/stamp-csp.py web/veriga.html`.
+
+<!-- fff:quality:start -->
+## Qualité et sécurité
+
+**Lighthouse** (2026-12-18 ; v12.8.2 ; émulation mobile, serveur local sans compression) : performance 72 · accessibilité 100 · bonnes pratiques 100 · SEO 92.
+
+Les scores ont été mesurés sur un serveur local sans compression ; sur d'autres hébergements, les résultats peuvent différer.
+
+**Page qualité en direct :** ajoutez `?calitate` à l'adresse de la page (ou `#calitate` après celle-ci) pour voir les cercles de score, les contrôles de performance mesurés dans votre propre navigateur et les contrôles de sécurité (HTTPS, Content-Security-Policy, cookies, hôtes tiers et plus encore).
+
+- **Content-Security-Policy :** la page déclare une politique stricte pour les scripts, qui n'autorise ni `unsafe-inline` ni `unsafe-eval`.
+- **Aucune connexion externe déclarée :** la page ne déclare aucun hôte sortant (egress: none).
+- **Signalement des vulnérabilités :** voir `SECURITY.md`.
+- **Mises à jour des dépendances :** Dependabot est activé (`.github/dependabot.yml`).
+
+Le détail des derniers contrôles (formatage, linting, tests, audit des dépendances) figure dans le README principal.
+<!-- fff:quality:end -->
