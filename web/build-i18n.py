@@ -33,7 +33,8 @@ def build(l):
         t = en if l == 'en' else STR[l].get(ro, en)
         return m.group(1) + html.escape(t, quote=False) + m.group(6)
     s = EL.sub(sub, s)
-    s = s.replace('<html lang="ro">', f'<html lang="{l}">', 1)
+    # fără data-fff-hash: amprenta aparține doar paginii-sursă
+    s, n = re.subn(r'<html lang="ro"[^>]*>', f'<html lang="{l}">', s, count=1); assert n == 1
     title, desc = META[l]
     s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(title, quote=False)}</title>', s, count=1)
     s = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), s, count=1)

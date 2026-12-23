@@ -2,10 +2,11 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HCzt/jCBXELb/HdvTudfZ0FnTwUYxRlfhJyx03/+A8U=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-jbKWqIpQp2eTNtovl54tI1IB1HZOZSr5LNlCG4UBmP0=' 'sha256-abZrEDkAPNcMrf5D3wwNOhVoXEaRoAfqQcTD+Ywj9Fc='; style-src 'sha256-ASUL5tty9nVyZUUNlFoyCdIquMVSEhUM7KeZTUTmUsQ=' 'sha256-nGt2i+C0UfwhM17h6SIWi7CjyPPyc4GV304F1mUYxSI='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'">
-<!--fff:kit:start v=1 modules=core,store,view,a11y,share-->
+  <meta name="last-updated" content="2026-11-22">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5U9+XOqgIhIqa44ZQVeuOYZ35zEYhNm2Cgo8V17pxyY=' 'sha256-Hx6Ktb5NY1o94DGETgbhBSusv4rM4A4Xu3Us3H/Orfc='; style-src 'sha256-0y/j+tMM/bxlh1scwnw8nYSJJoLazyzQCAu1g/qn4BY=' 'sha256-nGt2i+C0UfwhM17h6SIWi7CjyPPyc4GV304F1mUYxSI='; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; upgrade-insecure-requests">
+<!--fff:kit:start v=1 modules=core,store,view,a11y,share,quality-->
 <meta name="fff-app" content="veriga">
-<meta name="fff-modules" content="core,store,view,a11y,share">
+<meta name="fff-modules" content="core,store,view,a11y,share,quality">
 <style id="fff-style">/* fff-kit · stil comun (prefix fff-). Nu modifică stilul aplicației gazdă. */
 [data-fff-label]{cursor:pointer;text-decoration:underline;text-decoration:underline dotted;text-underline-offset:3px}
 [data-fff-label]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
@@ -29,7 +30,7 @@
 .fff-dlg p.fff-mut{color:var(--_mut)}
 .fff-dlg .fff-sm{font-size:.85rem}
 .fff-dlg .fff-lead{font-size:1.05rem}
-.fff-dlg .fff-sec{border-top:1px solid var(--_line);padding-top:12px;margin-top:12px}
+.fff-dlg .fff-sec{display:block;border-top:1px solid var(--_line);padding-top:12px;margin-top:12px}
 .fff-dlg .fff-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;overflow-wrap:break-word;overflow-wrap:anywhere}
 .fff-dlg .fff-break{word-break:break-all}
 .fff-dlg code{background:none;border:0;padding:0;color:inherit}
@@ -97,6 +98,11 @@ html.fff-no-flexgap .fff-dlg .fff-row{margin:0 -8px 0 0}
 html.fff-no-flexgap .fff-dlg .fff-field>*+*{margin-top:2px}
 html.fff-no-flexgap .fff-toasts>*+*,html.fff-no-flexgap .fff-toast-reg>*+*{margin-top:8px}
 html.fff-no-flexgap .fff-toast>*+*{margin-left:10px}
+/* «Buy Me a Coffee» (#tf-donate, pus de aplicații): ascuns până îl arată FFF.donate (core, 1.8.2); fără JS rămâne vizibil. Clasa fff-donate se pune pe <html> din prima clipă. */
+html.fff-donate #tf-donate{transition:opacity .45s ease}
+html.fff-donate #tf-donate:not(.tf-on){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+@media (prefers-reduced-motion:reduce){html.fff-donate #tf-donate,html.fff-donate #tf-donate:not(.tf-on){transition:none}}
+@media print{html.fff-donate #tf-donate{display:none}}
 /* fff-kit · FFF.view — antete de tabel fixe + bară de zoom. Regulile cu :where() au specificitate 0: stilul aplicației le bate oricând. */
 :where(:root:not([data-fff-viewoff]) table:not([role=presentation]):not([role=none]) > thead > tr > th,
        :root:not([data-fff-viewoff]) table:not([role=presentation]):not([role=none]) > thead > tr > td,
@@ -209,8 +215,11 @@ html.fff-no-flexgap .fff-a11y-rw{margin:8px -8px 0 0}
 @media (max-height:420px){.fff-share-btn{width:34px;height:34px;min-width:34px;min-height:34px}.fff-share-list,.fff-share{gap:4px}}
 @media (prefers-reduced-motion:reduce){.fff-share,.fff-share-btn{transition:none}}
 @media print{.fff-share{display:none!important}}
-html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margin-top:6px}</style>
-<script id="fff-compat">/* fff-compat 1.8.0 — ES5, rulează înaintea kitului */
+html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margin-top:6px}
+.fff-q-scores{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0}
+.fff-q-score{display:grid;justify-items:center;gap:.2rem;min-width:84px}
+.fff-q-list li{padding:.25rem 0}</style>
+<script id="fff-compat">/* fff-compat 1.8.3 — ES5, rulează înaintea kitului */
 /* fff-kit · compat — strat de compatibilitate cu browsere mai vechi.
  * ES5 pur (fără let/const/săgeți/șabloane, fără sintaxă nouă): rulează ca script separat, ÎNAINTEA restului kitului, ca să poată
  * semnala problema și în browsere care nu pot rula kitul. Fără rețea, fără eval/new Function, fără stiluri inline (doar CSSOM).
@@ -902,7 +911,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 })(window, document);
 </script>
 <script type="module" id="fff-imp">window.__fffImp=function(u){return import(u)};</script>
-<script id="fff-kit">/* fff-kit 1.8.0 */
+<script id="fff-kit">/* fff-kit 1.8.3 */
 /* ---- fff-kit/core ---- */
 /* fff-kit · core · v1.2.0 — fără rețea, fără dependențe. Definește window.FFF. */
 (function () {
@@ -949,8 +958,10 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
   }
   try {
     if (window.top !== window.self) {
-      var __cross = false;
-      try { void window.top.location.href; } catch (e) { __cross = true; }
+      /* 1.8.3: se verifică FIECARE strămoș, nu doar `top`: un cadru străin aflat între două pagini de aceeași origine
+         (top de aceeași origine → cadru străin → aplicație) rămânea nevăzut. */
+      var __cross = false, __w = window, __n = 0;
+      try { while (__w !== __w.parent && __n++ < 64) { __w = __w.parent; void __w.location.href; } } catch (e) { __cross = true; }
       if (__cross) {
         document.documentElement.style.display = 'none';   // ascuns până când mesajul e gata (nimic din aplicație nu rămâne vizibil)
         try { window.top.location = window.self.location.href; } catch (e2) {}
@@ -958,7 +969,51 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
       }
     }
   } catch (e3) {}
-  var KIT_VERSION = '1.8.0';
+  /* ---------- stocare indisponibilă → stocare în memorie (1.8.1) ----------
+   * Cu „blochează toate cookie-urile / datele site-urilor”, într-un WebView fără DOM storage sau într-un iframe fără allow-same-origin,
+   * `window.localStorage` aruncă SecurityError (sau lipsește), iar o aplicație care îl folosește direct se oprea la pornire (pagină goală).
+   * Punem în loc o stocare doar în memorie (dispare la închiderea paginii), cu aceeași interfață — inclusiv `localStorage.cheie = valoare`,
+   * `in`, `delete`, `Object.keys` când există Proxy. Nu atinge o stocare care funcționează. `FFF.storageVolatile` devine true.
+   * Pentru `localStorage`, modulele kitului (FFF.store, observatorul de chei, copia de siguranță) lucrează pe aceeași memorie: vezi `memShim` mai jos. */
+  var memShim = null;
+  (function () {
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      var bad = false;
+      try { var s0 = window[name]; if (!s0 || typeof s0.getItem !== 'function') bad = true; else s0.getItem('fff.__probe'); } catch (e) { bad = true; }
+      if (!bad) return;
+      var has = Object.prototype.hasOwnProperty, data = {};
+      var api = {
+        getItem: function (k) { k = String(k); return has.call(data, k) ? data[k] : null; },
+        setItem: function (k, v) { data[String(k)] = String(v); },
+        removeItem: function (k) { delete data[String(k)]; },
+        clear: function () { data = {}; },
+        key: function (i) { var ks = Object.keys(data); i = +i; return i >= 0 && i < ks.length ? ks[i] : null; }
+      };
+      try { Object.defineProperty(api, 'length', {configurable: true, get: function () { return Object.keys(data).length; }}); } catch (e1) { /* ignorat */ }
+      var store = api;
+      if (typeof Proxy === 'function') {
+        try {
+          store = new Proxy(api, {
+            get: function (t, p) {
+              if (p in t) return t[p];
+              return typeof p === 'string' && has.call(data, p) ? data[p] : undefined;
+            },
+            set: function (t, p, v) { if (typeof p === 'string') data[p] = String(v); return true; },
+            has: function (t, p) { return p in t || (typeof p === 'string' && has.call(data, p)); },
+            deleteProperty: function (t, p) { if (typeof p === 'string') delete data[p]; return true; },
+            ownKeys: function () { return Object.keys(data); },
+            getOwnPropertyDescriptor: function (t, p) { return typeof p === 'string' && has.call(data, p) ? {value: data[p], writable: true, enumerable: true, configurable: true} : undefined; }
+          });
+        } catch (e2) { store = api; }
+      }
+      try { Object.defineProperty(window, name, {configurable: true, enumerable: true, get: function () { return store; }}); }
+      catch (e3) { try { window[name] = store; } catch (e4) { /* ignorat */ } }
+      (window.FFF = window.FFF || {}).storageVolatile = true;
+      if (name === 'localStorage') memShim = {api: api};
+      try { if (window.console && console.warn) console.warn('[fff] ' + name + ' indisponibil în acest browser: modificările se păstrează doar până la închiderea paginii'); } catch (e5) { /* ignorat */ }
+    });
+  })();
+  var KIT_VERSION = '1.8.3';
   var F = (window.FFF = window.FFF || {});
   if (F.core && F.core.version) return; // idempotent la dublă încărcare
   var SUP = ['ro', 'en', 'fr', 'it', 'es', 'pt', 'hu', 'de'];
@@ -1053,6 +1108,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
   var LS = null;
   try { LS = window.localStorage; } catch (e) { LS = null; }
   var P = window.Storage ? window.Storage.prototype : null;
+  if (memShim) P = memShim.api;   // stocare în memorie: observatorul și freeze() lucrează pe metodele ei, nu pe cele ale Storage.prototype (care nu se aplică pe ea)
   var origGet = P && P.getItem, origSet = P && P.setItem, origRem = P && P.removeItem, origClr = P && P.clear;
 
   F.lang = function () {
@@ -1245,7 +1301,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
     frozen: function () { return frozen; },
     forget: function (k) { if (observing) untrack(k); },
     remember: function (k) { if (observing) track(k); },
-    available: function () { return lsOk(); },
+    available: function () { return lsOk() && !memShim; },   // „disponibilă” = durabilă: pe stocarea în memorie întoarce false (vezi FFF.storageVolatile)
     observing: function () { return observing; }
   };
   F.store = store;
@@ -1335,6 +1391,132 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
       i.click();
     });
   };
+
+  /* ---------- «Buy Me a Coffee» discret (kit 1.8.2) ----------
+   * Butonul de susținere (#tf-donate, pus de fiecare aplicație) nu mai stă pe ecran tot timpul: apare abia după câteva minute de utilizare ACTIVĂ
+   * (pagina vizibilă și o acțiune a utilizatorului în ultimele 30 s), într-un colț liber (nu acoperă alte elemente fixe, butoane, câmpuri sau text),
+   * rămâne ~20 s (cât timp e deasupra lui mouse-ul sau focusul nu dispare), mai revine după alte câteva minute de utilizare (cel mult de 3 ori pe vizită,
+   * cel mult o dată la 6 ore) și, după un clic pe el dispare până a doua zi (ora locală), apoi reapare după alte câteva minute de utilizare. Nu se arată în ferestre modale, cât scrii într-un câmp, în kiosk/încorporat.
+   * Starea se ține în FFF.store (cheia «donate»: ultima afișare și amânarea). <meta name="fff-donate" content="off"> păstrează comportamentul vechi (mereu vizibil);
+   * content="<secunde>" schimbă pragul (implicit 180). ?donate=1 îl arată imediat (previzualizare). API: FFF.donate.{show, hide, state}. */
+  (function () {
+    var de = doc.documentElement, Q = location.search || '', SHOW_S = 180, VIS_S = 20, AGAIN_S = 600, MAX = 3, GAP = 6 * 3600e3;
+    var acc = 0, last = Date.now(), shown = 0, nextAt = SHOW_S, hideT = 0, hov = false, busy = 0, active = false, tick = 0, el = null, off = false;
+    function nextDay() { var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }      // începutul zilei următoare (ora locală)
+    function sget() { try { return F.store && F.store.get ? (F.store.get('donate', null) || {}) : {}; } catch (e) { return {}; } }
+    function sset(o) { try { if (F.store && F.store.set) F.store.set('donate', o); } catch (e) { /* ignorat */ } }
+    de.classList.add('fff-donate');                         // ascuns din prima desenare; fără JS rămâne vizibil ca înainte
+    if (/[?&](kiosk|embed|nodonate)=(1|true)\b/.test(Q)) { var nop = function () { return false; }; F.donate = {show: nop, hide: nop, state: function () { return {active: false, visible: false}; }, _tick: nop, _set: nop}; return; }
+    function metaV() { return (meta('fff-donate') || '').trim().toLowerCase(); }
+    function node() { return el && el.isConnected !== false && doc.contains(el) ? el : (el = doc.getElementById('tf-donate')); }
+    function blocked() {
+      try {
+        if (doc.querySelector('dialog[open], [aria-modal="true"]:not([hidden]), .fff-a11y-panel')) return true;
+        var a = doc.activeElement, t = a && a.tagName;
+        return !!(a && (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || a.isContentEditable));
+      } catch (e) { return false; }
+    }
+    function occupied(h) {
+      if (!h || h === doc.body || h === de) return false;
+      if (h.closest && h.closest('#tf-donate')) return false;
+      if (h.closest && h.closest('a,button,input,select,textarea,summary,label,canvas,video,iframe,img,svg,[role=button],[role=link],[role=tab],[tabindex]')) return true;
+      for (var n = h.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true;
+      return false;
+    }
+    function hits(r, vw, vh) {
+      // grilă deasă (pas ~10 px) pe dreptunghiul mărit cu 6 px: un rând de text sau un buton mic nu trebuie să scape printre puncte
+      var pad = 6, x0 = Math.max(0, r.left - pad), x1 = Math.min(vw - 1, r.right + pad), y0 = Math.max(0, r.top - pad), y1 = Math.min(vh - 1, r.bottom + pad);
+      if (r.left < 0 || r.top < 0 || r.right > vw || r.bottom > vh) return true;
+      var nx = Math.max(2, Math.ceil((x1 - x0) / 10)), ny = Math.max(2, Math.ceil((y1 - y0) / 10)), i, j;
+      for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) {
+        if (occupied(doc.elementFromPoint(x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny))) return true;
+      }
+      return false;
+    }
+    function obstacles(self, vw, vh) {
+      var out = [], all = doc.body ? doc.body.getElementsByTagName('*') : [], n = Math.min(all.length, 6000), i;
+      for (i = 0; i < n; i++) {
+        var e = all[i];
+        if (e === self || (self && self.contains(e)) || e.offsetParent !== null) {
+          if (!(e !== self && /^(HEADER|NAV|ASIDE|FOOTER)$/.test(e.tagName) && e.offsetParent !== null)) continue;
+        }
+        var cs = getComputedStyle(e);
+        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.05 || parseInt(cs.zIndex, 10) < 0) continue;
+        var r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) continue;
+        if (r.width >= vw * 0.9 && r.height >= vh * 0.9) continue;     // pânză/strat de fundal, nu un obstacol
+        out.push(r);
+      }
+      return out;
+    }
+    function place(e) {
+      var vw = doc.documentElement.clientWidth || innerWidth, vh = innerHeight, cls = ['tf-br', 'tf-bl', 'tf-tr', 'tf-tl'], k, c, m = 6, keep = e.className, keepB = e.style.bottom, keepT = e.style.top;
+      var obs = obstacles(e, vw, vh), prefer = (/\btf-(br|bl|tr|tl)\b/.exec(keep) || [0, 'br'])[1], order = [prefer].concat(['br', 'bl', 'tr', 'tl'].filter(function (x) { return x !== prefer; }));
+      e.classList.add('tf-fx');
+      for (c = 0; c < order.length; c++) {
+        cls.forEach(function (x) { e.classList.remove(x); }); e.classList.add('tf-' + order[c]);
+        var bottomSide = order[c].charAt(0) === 'b';
+        for (k = 0; k < 4; k++) {
+          var off2 = k * 52;
+          if (bottomSide) { e.style.top = ''; e.style.bottom = off2 ? 'calc(' + (12 + off2) + 'px + env(safe-area-inset-bottom,0px))' : ''; }
+          else { e.style.bottom = ''; e.style.top = off2 ? (12 + off2) + 'px' : ''; }
+          var r = e.getBoundingClientRect(), bad = r.width < 2 || r.left < 0 || r.right > vw || r.top < 0 || r.bottom > vh;
+          for (var j = 0; !bad && j < obs.length; j++) { var o = obs[j]; if (r.left < o.right + m && r.right > o.left - m && r.top < o.bottom + m && r.bottom > o.top - m) bad = true; }
+          if (!bad && !hits(r, vw, vh)) return true;
+        }
+      }
+      e.className = keep; e.style.bottom = keepB; e.style.top = keepT;
+      return false;
+    }
+    function hide() { clearTimeout(hideT); var e = node(); if (e) e.classList.remove('tf-on'); }
+    function arm() { clearTimeout(hideT); hideT = setTimeout(function () { if (hov) return arm(); hide(); }, (hov ? 6 : VIS_S) * 1000); }
+    function reveal(force) {
+      var e = node(); if (!e) return false;
+      if (!force && blocked()) return false;
+      var inflow = getComputedStyle(e).position !== 'fixed' && !e.classList.contains('tf-fx');
+      if (!inflow && !place(e)) return false;
+      e.classList.add('tf-on'); shown++; sset({l: Date.now(), x: sget().x || 0});
+      if (!inflow) arm();
+      return true;
+    }
+    function bind(e) {
+      if (e.__fffD) return; e.__fffD = 1;
+      e.addEventListener('mouseenter', function () { hov = true; });
+      e.addEventListener('mouseleave', function () { hov = false; });
+      e.addEventListener('focusin', function () { hov = true; });
+      e.addEventListener('focusout', function () { hov = false; });
+      e.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest ? ev.target.closest('a') : null; if (a) { sset({l: Date.now(), x: nextDay()}); hide(); } });
+    }
+    function step() {
+      var e = node(); if (!e) return;
+      bind(e);
+      if (de.classList.contains('fff-donate') === false) return;
+      if (doc.hidden || Date.now() - last > 30000) return;
+      acc++;
+      if (acc >= nextAt && !e.classList.contains('tf-on')) {
+        var st = sget();
+        if ((st.x && st.x > Date.now()) || (st.l && Date.now() - st.l < GAP && !(st.x && st.x <= Date.now())) || shown >= MAX) { if (shown >= MAX || (st.x && st.x > Date.now())) { clearInterval(tick); tick = 0; } else nextAt = acc + 600; return; }
+        if (reveal(false)) nextAt = acc + AGAIN_S; else nextAt = acc + 12;     // blocat/fără loc liber: se reîncearcă curând
+      }
+    }
+    function start() {
+      var v = metaV();
+      if (v === 'off' || v === '0' || v === 'false') { off = true; de.classList.remove('fff-donate'); return; }
+      if (/^\d+$/.test(v)) { SHOW_S = Math.max(5, +v); nextAt = SHOW_S; }
+      if (/[?&]donate=1\b/.test(Q)) { SHOW_S = nextAt = 2; }
+      var mark = function () { last = Date.now(); };
+      ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart', 'mousemove'].forEach(function (ev) { doc.addEventListener(ev, mark, {passive: true, capture: true}); });
+      window.addEventListener('resize', function () { var e = node(); if (e && e.classList.contains('tf-on') && getComputedStyle(e).position === 'fixed' && !place(e)) hide(); });
+      tick = setInterval(step, 1000);
+    }
+    F.donate = {
+      show: function () { return reveal(true); }, hide: hide,
+      state: function () { return {active: !off, seconds: acc, next: nextAt, shown: shown, visible: !!(node() && node().classList.contains('tf-on')), store: sget()}; },
+      _tick: step, _set: function (o) { if (o && o.acc != null) acc = o.acc; if (o && o.last != null) last = o.last; if (o && o.next != null) nextAt = o.next; }
+    };
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, {once: true}); else start();
+  })();
 
   /* ---------- instalare PWA (doar reținem evenimentul, nu îl blocăm) ---------- */
   var core = F.core = {
@@ -1580,7 +1762,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
       } catch (e) { /* ignorat */ }
     }
   }
-  /* Corecția are două căi, ambele fără element <style> nou (un `style-src` strict, doar pe hash-uri, îl blochează și îl raportează ca încălcare CSP):
+  /* Corecția are două căi, ambele fără un element nou de tip style (un `style-src` strict, doar pe hash-uri, îl blochează și îl raportează ca încălcare CSP):
    *  1) foaie CONSTRUIBILĂ (adoptedStyleSheets: Chrome 73+, Firefox 101+, Safari 16.4+) cu copiile regulilor; vine după toate foile paginii, deci bate regulile aplicației;
    *  2) în browserele mai vechi, regulile existente se rescriu PE LOC prin CSSOM (rule.style.setProperty — permis de CSP): valoarea învelită cu --fff-zinv e identică cu
    *     originalul la zoom 1 (var(--fff-zinv,1)), deci nu trebuie restaurată, iar cascada rămâne neatinsă. */
@@ -2382,7 +2564,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 /* ---- fff-kit/share ---- */
 /* fff-kit · FFF.share — bară verticală de distribuire pe rețele sociale, pe marginea din STÂNGA, centrată pe verticală.
  * Fără scripturi sau pixeli de la rețele: fiecare buton e un simplu link către adresa oficială de „share”, deschis doar la clic (target=_blank, rel=noopener noreferrer);
- * pe telefon apare și „Distribuie…” din sistem (navigator.share). Nu trimite nimic înainte de clic și nu reține nimic în afară de starea strânsă/desfăcută (fff.<slug>.share).
+ * pe telefon apare și „Distribuie…” din sistem (navigator.share). Nu trimite nimic înainte de clic și nu reține nimic în afară de starea strânsă/desfăcută (fff.<slug>.share). Implicit este STRÂNSĂ pe orice ecran (desktop, tabletă, telefon): un singur buton mic; alegerea utilizatorului (desfăcută) se păstrează.
  * Distribuie adresa canonică a aplicației (<link rel=canonical> / og:url, altfel adresa paginii, altfel https://chiuta.ro/) și titlul paginii.
  * Elementul stă sub <html> (ca FFF.a11y) și compensează zoom-ul paginii (FFF.view) prin --fff-zinv. Nu apare în iframe, în modul chioșc/încorporat (?kiosk=1, ?embed=1, ?noshare=1),
  * la tipărire și în browsere automatizate (navigator.webdriver; se forțează cu ?fffshare=1). Se oprește cu <meta name="fff-share" content="off">.
@@ -2481,7 +2663,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
     tog.appendChild(collapsed ? svg('M18 8a3 3 0 1 0-2.8-4M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4', 'stroke') : svg('M15 6l-6 6 6 6', 'stroke'));
     root.classList.toggle('fff-share-closed', collapsed); labels();
   }
-  function load() { try { var R = RAW(), v = R ? R.get(KEY()) : null; if (v === '1') collapsed = true; else if (v === '0') collapsed = false; else collapsed = (innerHeight || 800) < 520; } catch (e) { /* ignorat */ } }
+  function load() { try { var R = RAW(), v = R ? R.get(KEY()) : null; if (v === '1') collapsed = true; else if (v === '0') collapsed = false; else collapsed = true; } catch (e) { /* ignorat */ } }
   function save() { try { var R = RAW(); if (R) R.set(KEY(), collapsed ? '1' : '0'); } catch (e) { /* ignorat */ } }
   function zoomFix() { if (!root) return; var z = parseFloat(de.style.zoom); root.style.zoom = (z && Math.abs(z - 1) > 0.005) ? String(Math.round(1e4 / z) / 1e4) : ''; }
   function wake() { if (!root) return; root.classList.remove('fff-share-idle'); clearTimeout(idleT); idleT = setTimeout(function () { if (root) root.classList.add('fff-share-idle'); }, 5000); }
@@ -2511,9 +2693,237 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
   window.addEventListener('load', function () { if (root && !root.hidden) { fill(); paintTog(); } });
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
+/* ---- fff-kit/quality ---- */
+/* fff-kit · quality — „Calitate și securitate”: scoruri Lighthouse (declarate la build) + verificări făcute chiar acum, în browserul tău.
+ * Model: pagina #/calitate de pe edart.fediverse.ro. Nimic nu pleacă din browser; nu face cereri de rețea.
+ * Deschidere: FFF.quality.open() · adresa #calitate (și #/calitate, interceptată înaintea routerului aplicației) sau ?calitate / ?calitate=1 (pentru aplicații cu router propriu pe hash) · butonul din dialogul „Transparență”.
+ * Scorurile Lighthouse vin din fff.config.json → "quality": {"scores":{"perf":100,"a11y":100,"bp":100,"seo":100},"date":"AAAA-LL-ZZ","tool":"Lighthouse 12","note":"…"} (ajunge în fff-info). */
+(function () {
+  'use strict';
+  var F = window.FFF;
+  if (!F || F.quality) return;
+  var doc = document;
+  var DISABLED = F.core && F.core.disabled;
+  function T(k, v) { return F.t('quality', k, v); }
+
+  function h(tag, attrs) {
+    var e = doc.createElement(tag);
+    if (attrs) for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k) && attrs[k] != null) {
+      if (k === 'text') e.textContent = attrs[k]; else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      e.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c);
+    }
+    return e;
+  }
+  function svg(tag, attrs) {
+    var e = doc.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function info() {
+    var el = doc.getElementById('fff-info'), o = {};
+    if (el) { try { o = JSON.parse(el.textContent || '{}') || {}; } catch (e) { o = {}; } }
+    return o;
+  }
+
+  /* ---------- măsurători de performanță ---------- */
+  var lcp = 0, cls = 0, obs = false;
+  function observe() {
+    if (obs) return; obs = true;
+    try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { lcp = e.startTime; }); }).observe({type: 'largest-contentful-paint', buffered: true}); } catch (e) { /* ignorat */ }
+    try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (!e.hadRecentInput) cls += e.value; }); }).observe({type: 'layout-shift', buffered: true}); } catch (e) { /* ignorat */ }
+  }
+  function ms(v) { return v >= 1000 ? (v / 1000).toFixed(2) + ' s' : Math.round(v) + ' ms'; }
+  function row(ok, label, val) { return {ok: ok, label: label, val: val}; }
+
+  function perfRows() {
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var res = (performance.getEntriesByType && performance.getEntriesByType('resource')) || [];
+    var fcpE = performance.getEntriesByName && performance.getEntriesByName('first-contentful-paint')[0];
+    var fcp = fcpE && fcpE.startTime;
+    var size = res.reduce(function (a, r) { return a + (r.transferSize || 0); }, 0) + (nav.transferSize || 0);
+    var rows = [];
+    rows.push(row(nav.responseStart != null ? nav.responseStart < 800 : null, T('ttfb'), nav.responseStart != null ? ms(nav.responseStart) : '—'));
+    rows.push(row(fcp ? fcp < 1800 : null, T('fcp'), fcp ? ms(fcp) : '—'));
+    rows.push(row(lcp ? lcp < 2500 : null, T('lcp'), lcp ? ms(lcp) : '—'));
+    rows.push(row(cls < 0.1, T('cls'), cls.toFixed(3)));
+    rows.push(row(nav.loadEventEnd ? nav.loadEventEnd < 3000 : null, T('load'), nav.loadEventEnd ? ms(nav.loadEventEnd) : '—'));
+    rows.push(row(null, T('transfer'), size ? F.fmtBytes(size) : T('cached')));
+    rows.push(row(null, T('requests'), String(res.length + 1)));
+    return rows;
+  }
+
+  /* ---------- verificări de securitate / confidențialitate / acces ---------- */
+  function cspInfo() {
+    var m = doc.querySelector('meta[http-equiv="Content-Security-Policy" i]');
+    var c = m ? (m.getAttribute('content') || '') : '';
+    var script = '';
+    c.split(';').forEach(function (d) {
+      d = d.trim(); if (/^script-src(\s|$)/.test(d)) script = d; else if (!script && /^default-src(\s|$)/.test(d)) script = d;
+    });
+    return {present: !!m, unsafe: /'unsafe-(inline|eval)'/.test(script), policy: c};
+  }
+  function thirdParty() {
+    var own = location.host, hosts = {};
+    function add(u) { try { var x = new URL(u, location.href); if (/^https?:$/.test(x.protocol) && x.host !== own) hosts[x.host] = 1; } catch (e) { /* ignorat */ } }
+    ((performance.getEntriesByType && performance.getEntriesByType('resource')) || []).forEach(function (r) { add(r.name); });
+    [].slice.call(doc.querySelectorAll('script[src],link[rel~="stylesheet"],iframe[src]')).forEach(function (n) { add(n.src || n.href); });
+    return Object.keys(hosts);
+  }
+  function a11yBasics() {
+    var noAlt = [].slice.call(doc.images).filter(function (i) { return !i.hasAttribute('alt'); }).length;
+    function nameless(n) {
+      if (n.getAttribute('aria-label') || n.getAttribute('aria-labelledby') || n.getAttribute('title')) return false;
+      if ((n.textContent || '').trim()) return false;
+      if (n.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]')) return false;
+      return true;
+    }
+    var btn = [].slice.call(doc.querySelectorAll('button,[role="button"],a[href]')).filter(function (n) { return !n.closest('dialog.fff-dlg') && nameless(n); }).length;
+    var unl = [].slice.call(doc.querySelectorAll('input:not([type=hidden]):not([type=button]):not([type=submit]),select,textarea')).filter(function (n) {
+      if (n.closest('dialog.fff-dlg')) return false;
+      if (n.getAttribute('aria-label') || n.getAttribute('aria-labelledby') || n.getAttribute('title')) return false;
+      if (n.id && doc.querySelector('label[for="' + (window.CSS && CSS.escape ? CSS.escape(n.id) : n.id) + '"]')) return false;
+      return !n.closest('label');
+    }).length;
+    return {noAlt: noAlt, btn: btn, unl: unl};
+  }
+
+  function secRows(done) {
+    var rows = [], csp = cspInfo(), tp = thirdParty(), ab = a11yBasics();
+    var lsN = 0; try { lsN = localStorage.length; } catch (e) { /* ignorat */ }
+    var ck = doc.cookie ? doc.cookie.split(';').length : 0;
+    rows.push(row(location.protocol === 'https:' || location.hostname === 'localhost' || location.protocol === 'file:', T('https'), location.protocol === 'file:' ? T('file_proto') : location.protocol.replace(':', '').toUpperCase()));
+    rows.push(row(csp.present && !csp.unsafe, T('csp'), !csp.present ? T('csp_none') : csp.unsafe ? T('csp_weak') : T('csp_ok')));
+    rows.push(row(ck === 0, T('cookies'), ck === 0 ? T('none') : String(ck)));
+    rows.push(row(tp.length === 0, T('third'), tp.length === 0 ? T('none_third') : tp.length + ': ' + tp.slice(0, 4).join(', ')));
+    var ref = doc.querySelector('meta[name="referrer"]');
+    rows.push(row(!!ref || tp.length === 0, T('referrer'), ref ? ref.getAttribute('content') : T('default')));
+    rows.push(row(null, T('storage'), lsN + ' ' + T('keys')));
+    rows.push(row(!!doc.documentElement.getAttribute('lang'), T('lang'), doc.documentElement.getAttribute('lang') || '—'));
+    rows.push(row(!!(doc.title || '').trim(), T('title_tag'), (doc.title || '—').slice(0, 60)));
+    rows.push(row(!!doc.querySelector('meta[name="description"][content]'), T('desc'), doc.querySelector('meta[name="description"][content]') ? '✓' : '—'));
+    rows.push(row(!!doc.querySelector('meta[name="viewport"]'), T('viewport'), doc.querySelector('meta[name="viewport"]') ? '✓' : '—'));
+    rows.push(row(ab.noAlt === 0, T('alt'), ab.noAlt === 0 ? T('none_missing') : String(ab.noAlt)));
+    rows.push(row(ab.btn === 0, T('names'), ab.btn === 0 ? T('none_missing') : String(ab.btn)));
+    rows.push(row(ab.unl === 0, T('labels'), ab.unl === 0 ? T('none_missing') : String(ab.unl)));
+    var man = !!doc.querySelector('link[rel="manifest"]');
+    rows.push(row(man, T('manifest'), man ? '✓' : '—'));
+    var swP = (navigator.serviceWorker && navigator.serviceWorker.getRegistration) ? navigator.serviceWorker.getRegistration() : Promise.resolve(null);
+    var cP = (window.caches && caches.keys) ? caches.keys() : Promise.resolve([]);
+    Promise.all([swP.catch(function () { return null; }), cP.catch(function () { return []; })]).then(function (r) {
+      var reg = r[0], ks = r[1] || [];
+      rows.push(row(reg ? true : null, T('sw'), reg ? T('active') : T('no_sw')));
+      rows.push(row(reg && ks.length ? true : null, T('offline'), reg && ks.length ? T('offline_ok') : T('offline_unknown')));
+      done(rows);
+    });
+  }
+
+  /* ---------- UI ---------- */
+  var dlg = null, lastFocus = null;
+  function ring(key, label, v) {
+    var c = v >= 90 ? '#146c2e' : v >= 50 ? '#8a5a00' : '#b3261e';
+    var s = svg('svg', {viewBox: '0 0 36 36', width: '72', height: '72', 'aria-hidden': 'true', focusable: 'false'});
+    s.appendChild(svg('circle', {cx: '18', cy: '18', r: '15.9', fill: 'none', stroke: '#8885', 'stroke-width': '3'}));
+    s.appendChild(svg('circle', {cx: '18', cy: '18', r: '15.9', fill: 'none', stroke: c, 'stroke-width': '3', 'stroke-linecap': 'round', 'stroke-dasharray': v + ' 100', transform: 'rotate(-90 18 18)'}));
+    var t = svg('text', {x: '18', y: '21.5', 'text-anchor': 'middle', 'font-size': '10', 'font-weight': '700', fill: 'currentColor'});
+    t.textContent = String(v); s.appendChild(t);
+    var w = h('div', {class: 'fff-q-score', role: 'img', 'aria-label': label + ': ' + v + '/100'}, s, h('span', {class: 'fff-sm', text: label}));
+    return w;
+  }
+  function list(rows) {
+    var ul = h('ul', {class: 'fff-list fff-q-list'});
+    rows.forEach(function (r) {
+      var mark = r.ok === true ? '✓ ' : r.ok === false ? '✗ ' : 'ℹ ';
+      ul.appendChild(h('li', {class: r.ok === true ? 'fff-ok' : r.ok === false ? 'fff-bad' : ''}, h('span', {text: r.label}), ' — ', h('strong', {text: mark + r.val})));
+    });
+    return ul;
+  }
+  function section(id, title) {
+    return h('section', {class: 'fff-sec', 'aria-labelledby': 'fff-q-' + id}, h('h3', {id: 'fff-q-' + id, text: title}));
+  }
+  function build() {
+    var I = info(), Q = I.quality, a = F.app;
+    var d = h('dialog', {class: 'fff-dlg', 'aria-labelledby': 'fff-q-title', lang: F.lang()});
+    var inner = h('div', {class: 'fff-in'});
+    var x = h('button', {type: 'button', class: 'fff-btn fff-x', text: '×', 'aria-label': T('close')});
+    x.addEventListener('click', function () { api.close(); });
+    inner.appendChild(h('div', {class: 'fff-hd'}, h('h2', {id: 'fff-q-title', text: T('title')}), x));
+    inner.appendChild(h('p', {class: 'fff-mut', text: (I.name || a.name || '') + ' — ' + T('lead')}));
+    if (Q && Q.scores) {
+      var sc = section('sc', T('scores'));
+      var wrap = h('div', {class: 'fff-q-scores'});
+      [['perf', T('s_perf')], ['a11y', T('s_a11y')], ['bp', T('s_bp')], ['seo', T('s_seo')]].forEach(function (k) {
+        if (typeof Q.scores[k[0]] === 'number') wrap.appendChild(ring(k[0], k[1], Q.scores[k[0]]));
+      });
+      sc.appendChild(wrap);
+      sc.appendChild(h('p', {class: 'fff-mut fff-sm', text: T('measured', {date: Q.date || '—', tool: Q.tool || 'Lighthouse'}) + (Q.note ? ' · ' + Q.note : '')}));
+      inner.appendChild(sc);
+    }
+    var ps = section('perf', T('perf_h')), pl = h('div', {role: 'status', 'aria-live': 'polite'}, h('p', {class: 'fff-mut', text: T('measuring')}));
+    ps.appendChild(pl); inner.appendChild(ps);
+    var ss = section('sec', T('sec_h')), sl = h('div', {role: 'status', 'aria-live': 'polite'}, h('p', {class: 'fff-mut', text: T('checking')}));
+    ss.appendChild(sl); inner.appendChild(ss);
+    var ms2 = section('meas', T('meas_h'));
+    var u = h('ul', {class: 'fff-list'});
+    ['m1', 'm2', 'm3', 'm4', 'm5'].forEach(function (k) { u.appendChild(h('li', {text: T(k)})); });
+    ms2.appendChild(u);
+    ms2.appendChild(h('p', {class: 'fff-mut fff-sm', text: T('note')}));
+    inner.appendChild(ms2);
+    d.appendChild(inner);
+    d.addEventListener('click', function (e) { if (e.target === d) api.close(); });
+    d.addEventListener('close', function () { if (dlg === d) { dlg = null; try { d.remove(); } catch (e) { /* ignorat */ } if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e2) { /* ignorat */ } } });
+    setTimeout(function () {
+      if (dlg !== d) return;
+      pl.textContent = ''; pl.appendChild(list(perfRows()));
+      secRows(function (rows) { if (dlg !== d) return; sl.textContent = ''; sl.appendChild(list(rows)); });
+    }, 350);
+    return d;
+  }
+
+  var api = F.quality = {
+    state: DISABLED ? 'disabled' : 'ready',
+    open: function () {
+      if (DISABLED || dlg) return;
+      lastFocus = doc.activeElement;
+      dlg = build();
+      doc.body.appendChild(dlg);
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var f = dlg.querySelector('.fff-x'); if (f) f.focus();
+    },
+    close: function () { if (dlg) { var d = dlg; if (d.close) d.close(); else d.removeAttribute('open'); if (dlg === d) { dlg = null; try { d.remove(); } catch (e) { /* ignorat */ } } } },
+    rows: function (cb) { cb({perf: perfRows()}); secRows(function (s) { cb({sec: s}); }); }
+  };
+
+  // #calitate / #/calitate: aplicațiile cu router propriu pe hash nu trebuie să vadă adresa (ar da „pagină negăsită”).
+  // Ascultăm hashchange în faza de captură, înaintea routerului (kitul rulează în <head>, înaintea aplicației): deschidem dialogul,
+  // oprim evenimentul pentru ceilalți ascultători și readucem hash-ul precedent prin replaceState (fără hashchange nou). Ruta aplicației rămâne neatinsă.
+  var HASH_RX = /^#\/?calitate$/i, QRY_RX = /(^|[?&])calitate(=[^&]*)?(&|$)/;
+  function isQ() { return HASH_RX.test(location.hash || ''); }
+  var prevHash = isQ() ? '' : (location.hash || ''), wantOpen = QRY_RX.test(location.search || '');   // ?calitate se reține la încărcare: aplicația își poate rescrie singură query-ul
+  function restore(h) { try { history.replaceState(history.state, '', location.pathname + location.search + (h === undefined ? prevHash : h)); } catch (e) { /* ignorat */ } }
+  if (!DISABLED) {
+    if (isQ()) { wantOpen = true; restore(); }   // încărcare directă pe #calitate: routerul vede adresa curată
+    window.addEventListener('hashchange', function (ev) {
+      if (isQ()) { var o = String(ev.oldURL || ''), i = o.indexOf('#'), oh = i < 0 ? '' : o.slice(i); ev.stopImmediatePropagation(); restore(HASH_RX.test(oh) ? prevHash : oh); api.open(); } else prevHash = location.hash || '';
+    }, true);
+  }
+  function onHash() { if (wantOpen) { wantOpen = false; api.open(); } }
+  F.ready(function () {
+    if (DISABLED) return;
+    observe();
+    setTimeout(onHash, 0);
+  });
+  observe();
+})();
 </script>
-<script type="application/json" id="fff-i18n">{"view":{"ro":{"bar":"Zoom și dimensiunea textului","in":"Mărește","out":"Micșorează","fit":"Zoom automat","zoom":"Zoom"},"en":{"bar":"Zoom and text size","in":"Zoom in","out":"Zoom out","fit":"Automatic zoom","zoom":"Zoom"},"fr":{"bar":"Zoom et taille du texte","in":"Agrandir","out":"Réduire","fit":"Zoom automatique","zoom":"Zoom"},"it":{"bar":"Zoom e dimensione del testo","in":"Ingrandisci","out":"Riduci","fit":"Zoom automatico","zoom":"Zoom"},"es":{"bar":"Zoom y tamaño del texto","in":"Ampliar","out":"Reducir","fit":"Zoom automático","zoom":"Zoom"},"pt":{"bar":"Zoom e tamanho do texto","in":"Ampliar","out":"Reduzir","fit":"Zoom automático","zoom":"Zoom"},"de":{"bar":"Zoom und Textgröße","in":"Vergrößern","out":"Verkleinern","fit":"Automatischer Zoom","zoom":"Zoom"},"hu":{"bar":"Nagyítás és szövegméret","in":"Nagyítás","out":"Kicsinyítés","fit":"Automatikus nagyítás","zoom":"Nagyítás"}},"a11y":{"ro":{"skip":"Sari la conținut","btn":"Accesibilitate","up":"Înapoi sus","t":"Opțiuni de accesibilitate","sz":"Mărimea textului","sm":"Mai mic","lg":"Mai mare","pc":"{n}%","hc":"Contrast ridicat","rm":"Fără animații","rf":"Text lizibil (spațiere mărită)","ul":"Linkuri subliniate, focus accentuat","tts":"🔊 Citește textul","tts2":"■ Oprește citirea","tth":"Citește textul selectat sau pe cel vizibil pe ecran.","tt0":"Citirea cu voce nu e disponibilă în acest browser.","ttn":"Nu am găsit text de citit pe ecran.","rs":"Resetează tot","cl":"Închide"},"en":{"skip":"Skip to content","btn":"Accessibility","up":"Back to top","t":"Accessibility options","sz":"Text size","sm":"Smaller","lg":"Larger","pc":"{n}%","hc":"High contrast","rm":"No animations","rf":"Readable text (wider spacing)","ul":"Underlined links, strong focus","tts":"🔊 Read the text","tts2":"■ Stop reading","tth":"Reads the selected text, or the text visible on screen.","tt0":"Speech is not available in this browser.","ttn":"No text to read on screen.","rs":"Reset all","cl":"Close"},"fr":{"skip":"Aller au contenu","btn":"Accessibilité","up":"Retour en haut","t":"Options d’accessibilité","sz":"Taille du texte","sm":"Plus petit","lg":"Plus grand","pc":"{n}%","hc":"Contraste élevé","rm":"Sans animations","rf":"Texte lisible (espacement élargi)","ul":"Liens soulignés, focus renforcé","tts":"🔊 Lire le texte","tts2":"■ Arrêter la lecture","tth":"Lit le texte sélectionné ou celui visible à l’écran.","tt0":"La lecture vocale n’est pas disponible dans ce navigateur.","ttn":"Aucun texte à lire à l’écran.","rs":"Tout réinitialiser","cl":"Fermer"},"it":{"skip":"Vai al contenuto","btn":"Accessibilità","up":"Torna su","t":"Opzioni di accessibilità","sz":"Dimensione del testo","sm":"Più piccolo","lg":"Più grande","pc":"{n}%","hc":"Contrasto elevato","rm":"Senza animazioni","rf":"Testo leggibile (spaziatura ampia)","ul":"Link sottolineati, focus marcato","tts":"🔊 Leggi il testo","tts2":"■ Ferma la lettura","tth":"Legge il testo selezionato o quello visibile sullo schermo.","tt0":"La lettura vocale non è disponibile in questo browser.","ttn":"Nessun testo da leggere sullo schermo.","rs":"Ripristina tutto","cl":"Chiudi"},"es":{"skip":"Saltar al contenido","btn":"Accesibilidad","up":"Volver arriba","t":"Opciones de accesibilidad","sz":"Tamaño del texto","sm":"Más pequeño","lg":"Más grande","pc":"{n}%","hc":"Contraste alto","rm":"Sin animaciones","rf":"Texto legible (espaciado amplio)","ul":"Enlaces subrayados, foco marcado","tts":"🔊 Leer el texto","tts2":"■ Detener la lectura","tth":"Lee el texto seleccionado o el visible en pantalla.","tt0":"La lectura en voz alta no está disponible en este navegador.","ttn":"No hay texto que leer en pantalla.","rs":"Restablecer todo","cl":"Cerrar"},"pt":{"skip":"Saltar para o conteúdo","btn":"Acessibilidade","up":"Voltar ao topo","t":"Opções de acessibilidade","sz":"Tamanho do texto","sm":"Mais pequeno","lg":"Maior","pc":"{n}%","hc":"Contraste elevado","rm":"Sem animações","rf":"Texto legível (espaçamento maior)","ul":"Ligações sublinhadas, foco reforçado","tts":"🔊 Ler o texto","tts2":"■ Parar a leitura","tth":"Lê o texto selecionado ou o visível no ecrã.","tt0":"A leitura em voz alta não está disponível neste navegador.","ttn":"Não há texto para ler no ecrã.","rs":"Repor tudo","cl":"Fechar"},"de":{"skip":"Zum Inhalt springen","btn":"Barrierefreiheit","up":"Nach oben","t":"Barrierefreiheits-Optionen","sz":"Textgröße","sm":"Kleiner","lg":"Größer","pc":"{n} %","hc":"Hoher Kontrast","rm":"Keine Animationen","rf":"Gut lesbarer Text (weiter Abstand)","ul":"Unterstrichene Links, starker Fokus","tts":"🔊 Text vorlesen","tts2":"■ Vorlesen beenden","tth":"Liest den markierten oder den sichtbaren Text vor.","tt0":"Sprachausgabe ist in diesem Browser nicht verfügbar.","ttn":"Kein Text zum Vorlesen auf dem Bildschirm.","rs":"Alles zurücksetzen","cl":"Schließen"},"hu":{"skip":"Ugrás a tartalomra","btn":"Hozzáférhetőség","up":"Vissza a tetejére","t":"Hozzáférhetőségi beállítások","sz":"Szövegméret","sm":"Kisebb","lg":"Nagyobb","pc":"{n}%","hc":"Magas kontraszt","rm":"Animációk nélkül","rf":"Olvasható szöveg (tágabb térköz)","ul":"Aláhúzott linkek, erős fókusz","tts":"🔊 Szöveg felolvasása","tts2":"■ Felolvasás leállítása","tth":"Felolvassa a kijelölt vagy a képernyőn látható szöveget.","tt0":"A hangfelolvasás nem érhető el ebben a böngészőben.","ttn":"Nincs felolvasható szöveg a képernyőn.","rs":"Minden visszaállítása","cl":"Bezárás"}},"share":{"ro":{"bar":"Distribuie pe rețele","share":"Distribuie pe {n}","native":"Distribuie…","copy":"Copiază linkul","copied":"Link copiat","copyfail":"Nu am putut copia linkul","close":"Ascunde butoanele de distribuire","open":"Arată butoanele de distribuire","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"en":{"bar":"Share on social networks","share":"Share on {n}","native":"Share…","copy":"Copy link","copied":"Link copied","copyfail":"Could not copy the link","close":"Hide share buttons","open":"Show share buttons","n_mail":"Email","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"fr":{"bar":"Partager sur les réseaux","share":"Partager sur {n}","native":"Partager…","copy":"Copier le lien","copied":"Lien copié","copyfail":"Impossible de copier le lien","close":"Masquer les boutons de partage","open":"Afficher les boutons de partage","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"it":{"bar":"Condividi sui social","share":"Condividi su {n}","native":"Condividi…","copy":"Copia il link","copied":"Link copiato","copyfail":"Impossibile copiare il link","close":"Nascondi i pulsanti di condivisione","open":"Mostra i pulsanti di condivisione","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"es":{"bar":"Compartir en redes","share":"Compartir en {n}","native":"Compartir…","copy":"Copiar el enlace","copied":"Enlace copiado","copyfail":"No se pudo copiar el enlace","close":"Ocultar los botones de compartir","open":"Mostrar los botones de compartir","n_mail":"Correo electrónico","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"pt":{"bar":"Partilhar nas redes","share":"Partilhar no {n}","native":"Partilhar…","copy":"Copiar a ligação","copied":"Ligação copiada","copyfail":"Não foi possível copiar a ligação","close":"Ocultar os botões de partilha","open":"Mostrar os botões de partilha","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"de":{"bar":"In sozialen Netzwerken teilen","share":"Auf {n} teilen","native":"Teilen…","copy":"Link kopieren","copied":"Link kopiert","copyfail":"Link konnte nicht kopiert werden","close":"Teilen-Schaltflächen ausblenden","open":"Teilen-Schaltflächen anzeigen","n_mail":"E-Mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"hu":{"bar":"Megosztás a közösségi oldalakon","share":"Megosztás: {n}","native":"Megosztás…","copy":"Hivatkozás másolása","copied":"Hivatkozás másolva","copyfail":"A hivatkozás másolása nem sikerült","close":"Megosztó gombok elrejtése","open":"Megosztó gombok megjelenítése","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"}}}</script>
+<script type="application/json" id="fff-i18n">{"view":{"ro":{"bar":"Zoom și dimensiunea textului","in":"Mărește","out":"Micșorează","fit":"Zoom automat","zoom":"Zoom"},"en":{"bar":"Zoom and text size","in":"Zoom in","out":"Zoom out","fit":"Automatic zoom","zoom":"Zoom"},"fr":{"bar":"Zoom et taille du texte","in":"Agrandir","out":"Réduire","fit":"Zoom automatique","zoom":"Zoom"},"it":{"bar":"Zoom e dimensione del testo","in":"Ingrandisci","out":"Riduci","fit":"Zoom automatico","zoom":"Zoom"},"es":{"bar":"Zoom y tamaño del texto","in":"Ampliar","out":"Reducir","fit":"Zoom automático","zoom":"Zoom"},"pt":{"bar":"Zoom e tamanho do texto","in":"Ampliar","out":"Reduzir","fit":"Zoom automático","zoom":"Zoom"},"de":{"bar":"Zoom und Textgröße","in":"Vergrößern","out":"Verkleinern","fit":"Automatischer Zoom","zoom":"Zoom"},"hu":{"bar":"Nagyítás és szövegméret","in":"Nagyítás","out":"Kicsinyítés","fit":"Automatikus nagyítás","zoom":"Nagyítás"}},"a11y":{"ro":{"skip":"Sari la conținut","btn":"Accesibilitate","up":"Înapoi sus","t":"Opțiuni de accesibilitate","sz":"Mărimea textului","sm":"Mai mic","lg":"Mai mare","pc":"{n}%","hc":"Contrast ridicat","rm":"Fără animații","rf":"Text lizibil (spațiere mărită)","ul":"Linkuri subliniate, focus accentuat","tts":"🔊 Citește textul","tts2":"■ Oprește citirea","tth":"Citește textul selectat sau pe cel vizibil pe ecran.","tt0":"Citirea cu voce nu e disponibilă în acest browser.","ttn":"Nu am găsit text de citit pe ecran.","rs":"Resetează tot","cl":"Închide"},"en":{"skip":"Skip to content","btn":"Accessibility","up":"Back to top","t":"Accessibility options","sz":"Text size","sm":"Smaller","lg":"Larger","pc":"{n}%","hc":"High contrast","rm":"No animations","rf":"Readable text (wider spacing)","ul":"Underlined links, strong focus","tts":"🔊 Read the text","tts2":"■ Stop reading","tth":"Reads the selected text, or the text visible on screen.","tt0":"Speech is not available in this browser.","ttn":"No text to read on screen.","rs":"Reset all","cl":"Close"},"fr":{"skip":"Aller au contenu","btn":"Accessibilité","up":"Retour en haut","t":"Options d’accessibilité","sz":"Taille du texte","sm":"Plus petit","lg":"Plus grand","pc":"{n}%","hc":"Contraste élevé","rm":"Sans animations","rf":"Texte lisible (espacement élargi)","ul":"Liens soulignés, focus renforcé","tts":"🔊 Lire le texte","tts2":"■ Arrêter la lecture","tth":"Lit le texte sélectionné ou celui visible à l’écran.","tt0":"La lecture vocale n’est pas disponible dans ce navigateur.","ttn":"Aucun texte à lire à l’écran.","rs":"Tout réinitialiser","cl":"Fermer"},"it":{"skip":"Vai al contenuto","btn":"Accessibilità","up":"Torna su","t":"Opzioni di accessibilità","sz":"Dimensione del testo","sm":"Più piccolo","lg":"Più grande","pc":"{n}%","hc":"Contrasto elevato","rm":"Senza animazioni","rf":"Testo leggibile (spaziatura ampia)","ul":"Link sottolineati, focus marcato","tts":"🔊 Leggi il testo","tts2":"■ Ferma la lettura","tth":"Legge il testo selezionato o quello visibile sullo schermo.","tt0":"La lettura vocale non è disponibile in questo browser.","ttn":"Nessun testo da leggere sullo schermo.","rs":"Ripristina tutto","cl":"Chiudi"},"es":{"skip":"Saltar al contenido","btn":"Accesibilidad","up":"Volver arriba","t":"Opciones de accesibilidad","sz":"Tamaño del texto","sm":"Más pequeño","lg":"Más grande","pc":"{n}%","hc":"Contraste alto","rm":"Sin animaciones","rf":"Texto legible (espaciado amplio)","ul":"Enlaces subrayados, foco marcado","tts":"🔊 Leer el texto","tts2":"■ Detener la lectura","tth":"Lee el texto seleccionado o el visible en pantalla.","tt0":"La lectura en voz alta no está disponible en este navegador.","ttn":"No hay texto que leer en pantalla.","rs":"Restablecer todo","cl":"Cerrar"},"pt":{"skip":"Saltar para o conteúdo","btn":"Acessibilidade","up":"Voltar ao topo","t":"Opções de acessibilidade","sz":"Tamanho do texto","sm":"Mais pequeno","lg":"Maior","pc":"{n}%","hc":"Contraste elevado","rm":"Sem animações","rf":"Texto legível (espaçamento maior)","ul":"Ligações sublinhadas, foco reforçado","tts":"🔊 Ler o texto","tts2":"■ Parar a leitura","tth":"Lê o texto selecionado ou o visível no ecrã.","tt0":"A leitura em voz alta não está disponível neste navegador.","ttn":"Não há texto para ler no ecrã.","rs":"Repor tudo","cl":"Fechar"},"de":{"skip":"Zum Inhalt springen","btn":"Barrierefreiheit","up":"Nach oben","t":"Barrierefreiheits-Optionen","sz":"Textgröße","sm":"Kleiner","lg":"Größer","pc":"{n} %","hc":"Hoher Kontrast","rm":"Keine Animationen","rf":"Gut lesbarer Text (weiter Abstand)","ul":"Unterstrichene Links, starker Fokus","tts":"🔊 Text vorlesen","tts2":"■ Vorlesen beenden","tth":"Liest den markierten oder den sichtbaren Text vor.","tt0":"Sprachausgabe ist in diesem Browser nicht verfügbar.","ttn":"Kein Text zum Vorlesen auf dem Bildschirm.","rs":"Alles zurücksetzen","cl":"Schließen"},"hu":{"skip":"Ugrás a tartalomra","btn":"Hozzáférhetőség","up":"Vissza a tetejére","t":"Hozzáférhetőségi beállítások","sz":"Szövegméret","sm":"Kisebb","lg":"Nagyobb","pc":"{n}%","hc":"Magas kontraszt","rm":"Animációk nélkül","rf":"Olvasható szöveg (tágabb térköz)","ul":"Aláhúzott linkek, erős fókusz","tts":"🔊 Szöveg felolvasása","tts2":"■ Felolvasás leállítása","tth":"Felolvassa a kijelölt vagy a képernyőn látható szöveget.","tt0":"A hangfelolvasás nem érhető el ebben a böngészőben.","ttn":"Nincs felolvasható szöveg a képernyőn.","rs":"Minden visszaállítása","cl":"Bezárás"}},"share":{"ro":{"bar":"Distribuie pe rețele","share":"Distribuie pe {n}","native":"Distribuie…","copy":"Copiază linkul","copied":"Link copiat","copyfail":"Nu am putut copia linkul","close":"Ascunde butoanele de distribuire","open":"Arată butoanele de distribuire","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"en":{"bar":"Share on social networks","share":"Share on {n}","native":"Share…","copy":"Copy link","copied":"Link copied","copyfail":"Could not copy the link","close":"Hide share buttons","open":"Show share buttons","n_mail":"Email","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"fr":{"bar":"Partager sur les réseaux","share":"Partager sur {n}","native":"Partager…","copy":"Copier le lien","copied":"Lien copié","copyfail":"Impossible de copier le lien","close":"Masquer les boutons de partage","open":"Afficher les boutons de partage","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"it":{"bar":"Condividi sui social","share":"Condividi su {n}","native":"Condividi…","copy":"Copia il link","copied":"Link copiato","copyfail":"Impossibile copiare il link","close":"Nascondi i pulsanti di condivisione","open":"Mostra i pulsanti di condivisione","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"es":{"bar":"Compartir en redes","share":"Compartir en {n}","native":"Compartir…","copy":"Copiar el enlace","copied":"Enlace copiado","copyfail":"No se pudo copiar el enlace","close":"Ocultar los botones de compartir","open":"Mostrar los botones de compartir","n_mail":"Correo electrónico","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"pt":{"bar":"Partilhar nas redes","share":"Partilhar no {n}","native":"Partilhar…","copy":"Copiar a ligação","copied":"Ligação copiada","copyfail":"Não foi possível copiar a ligação","close":"Ocultar os botões de partilha","open":"Mostrar os botões de partilha","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"de":{"bar":"In sozialen Netzwerken teilen","share":"Auf {n} teilen","native":"Teilen…","copy":"Link kopieren","copied":"Link kopiert","copyfail":"Link konnte nicht kopiert werden","close":"Teilen-Schaltflächen ausblenden","open":"Teilen-Schaltflächen anzeigen","n_mail":"E-Mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"},"hu":{"bar":"Megosztás a közösségi oldalakon","share":"Megosztás: {n}","native":"Megosztás…","copy":"Hivatkozás másolása","copied":"Hivatkozás másolva","copyfail":"A hivatkozás másolása nem sikerült","close":"Megosztó gombok elrejtése","open":"Megosztó gombok megjelenítése","n_mail":"E-mail","n_wa":"WhatsApp","n_tg":"Telegram","n_fb":"Facebook","n_x":"X","n_in":"LinkedIn"}},"quality":{"ro":{"title":"Calitate și securitate","lead":"Indicatori de performanță și securitate: măsurători făcute la construire și verificări făcute chiar acum, în browserul tău.","scores":"Scoruri Lighthouse","s_perf":"Performanță","s_a11y":"Accesibilitate","s_bp":"Bune practici","s_seo":"SEO","measured":"Măsurat la {date} · {tool}","perf_h":"Performanță în direct (această vizită)","sec_h":"Securitate verificată acum, în browserul tău","meas_h":"Măsuri aplicate","measuring":"Se măsoară…","checking":"Se verifică…","ttfb":"Timp până la primul octet","fcp":"Prima afișare (FCP)","lcp":"Cel mai mare element (LCP)","cls":"Salturi de aspect (CLS)","load":"Încărcare completă","transfer":"Date transferate","cached":"din cache sau fără măsurare","requests":"Cereri de rețea","https":"Conexiune criptată (HTTPS)","file_proto":"fișier local","csp":"Politică de securitate a conținutului (CSP)","csp_none":"neactivă","csp_weak":"slabă (permite unsafe-inline/eval)","csp_ok":"activă, fără unsafe-inline/eval","cookies":"Cookie-uri","none":"niciunul","third":"Scripturi, stiluri și cadre de la terți","none_third":"niciunul (tot codul vine de pe acest domeniu)","referrer":"Referrer","default":"implicit","storage":"Stocare locală","keys":"chei","lang":"Limba paginii","title_tag":"Titlu","desc":"Descriere (meta)","viewport":"Viewport","alt":"Imagini fără text alternativ","names":"Butoane/linkuri fără nume","labels":"Câmpuri fără etichetă","none_missing":"niciuna","manifest":"Manifest PWA","sw":"Service worker","active":"activ","no_sw":"neînregistrat","offline":"Funcționează offline","offline_ok":"da, memorie locală pregătită","offline_unknown":"necunoscut","close":"Închide","m1":"Fără cookie-uri, fără urmărire, fără analiză","m2":"Politică CSP cu hash-uri, fără unsafe-inline","m3":"Date doar în browserul tău; nimic nu pleacă","m4":"Navigare de la tastatură, contrast și dimensiune reglabile","m5":"Cod deschis (Apache-2.0), raportare vulnerabilități prin security.txt","note":"Verificările rulează local și pot diferi de un audit extern."},"en":{"title":"Quality and security","lead":"Performance and security indicators: build-time measurements and checks run right now in your browser.","scores":"Lighthouse scores","s_perf":"Performance","s_a11y":"Accessibility","s_bp":"Best practices","s_seo":"SEO","measured":"Measured on {date} · {tool}","perf_h":"Live performance (this visit)","sec_h":"Security checked now, in your browser","meas_h":"Measures applied","measuring":"Measuring…","checking":"Checking…","ttfb":"Time to first byte","fcp":"First paint (FCP)","lcp":"Largest element (LCP)","cls":"Layout shifts (CLS)","load":"Full load","transfer":"Data transferred","cached":"from cache or not measured","requests":"Network requests","https":"Encrypted connection (HTTPS)","file_proto":"local file","csp":"Content Security Policy (CSP)","csp_none":"inactive","csp_weak":"weak (allows unsafe-inline/eval)","csp_ok":"active, no unsafe-inline/eval","cookies":"Cookies","none":"none","third":"Third-party scripts, styles and frames","none_third":"none (all code comes from this domain)","referrer":"Referrer","default":"default","storage":"Local storage","keys":"keys","lang":"Page language","title_tag":"Title","desc":"Description (meta)","viewport":"Viewport","alt":"Images without alt text","names":"Buttons/links without a name","labels":"Fields without a label","none_missing":"none","manifest":"PWA manifest","sw":"Service worker","active":"active","no_sw":"not registered","offline":"Works offline","offline_ok":"yes, local cache ready","offline_unknown":"unknown","close":"Close","m1":"No cookies, no tracking, no analytics","m2":"CSP with hashes, no unsafe-inline","m3":"Data stays in your browser; nothing leaves it","m4":"Keyboard navigation, adjustable contrast and size","m5":"Open code (Apache-2.0), vulnerability reporting via security.txt","note":"Checks run locally and may differ from an external audit."},"fr":{"title":"Qualité et sécurité","lead":"Indicateurs de performance et de sécurité : mesures effectuées à la construction et vérifications exécutées à l'instant dans votre navigateur.","scores":"Scores Lighthouse","s_perf":"Performance","s_a11y":"Accessibilité","s_bp":"Bonnes pratiques","s_seo":"SEO","measured":"Mesuré le {date} · {tool}","perf_h":"Performance en direct (cette visite)","sec_h":"Sécurité vérifiée maintenant, dans votre navigateur","meas_h":"Mesures appliquées","measuring":"Mesure en cours…","checking":"Vérification en cours…","ttfb":"Délai avant le premier octet","fcp":"Premier affichage (FCP)","lcp":"Plus grand élément (LCP)","cls":"Décalages de mise en page (CLS)","load":"Chargement complet","transfer":"Données transférées","cached":"depuis le cache ou non mesuré","requests":"Requêtes réseau","https":"Connexion chiffrée (HTTPS)","file_proto":"fichier local","csp":"Politique de sécurité du contenu (CSP)","csp_none":"inactive","csp_weak":"faible (autorise unsafe-inline/eval)","csp_ok":"active, sans unsafe-inline/eval","cookies":"Cookies","none":"aucun","third":"Scripts, styles et cadres tiers","none_third":"aucun (tout le code provient de ce domaine)","referrer":"Referrer","default":"par défaut","storage":"Stockage local","keys":"clés","lang":"Langue de la page","title_tag":"Titre","desc":"Description (meta)","viewport":"Viewport","alt":"Images sans texte alternatif","names":"Boutons/liens sans nom","labels":"Champs sans étiquette","none_missing":"aucun","manifest":"Manifeste PWA","sw":"Service worker","active":"actif","no_sw":"non enregistré","offline":"Fonctionne hors ligne","offline_ok":"oui, cache local prêt","offline_unknown":"inconnu","close":"Fermer","m1":"Sans cookies, sans suivi, sans analyse","m2":"CSP avec hachages, sans unsafe-inline","m3":"Les données restent dans votre navigateur ; rien n'en sort","m4":"Navigation au clavier, contraste et taille réglables","m5":"Code ouvert (Apache-2.0), signalement des vulnérabilités via security.txt","note":"Les vérifications s'exécutent localement et peuvent différer d'un audit externe."},"it":{"title":"Qualità e sicurezza","lead":"Indicatori di prestazioni e sicurezza: misurazioni effettuate in fase di build e verifiche eseguite proprio ora nel tuo browser.","scores":"Punteggi Lighthouse","s_perf":"Prestazioni","s_a11y":"Accessibilità","s_bp":"Buone pratiche","s_seo":"SEO","measured":"Misurato il {date} · {tool}","perf_h":"Prestazioni in tempo reale (questa visita)","sec_h":"Sicurezza verificata ora, nel tuo browser","meas_h":"Misure applicate","measuring":"Misurazione in corso…","checking":"Verifica in corso…","ttfb":"Tempo al primo byte","fcp":"Primo rendering (FCP)","lcp":"Elemento più grande (LCP)","cls":"Spostamenti del layout (CLS)","load":"Caricamento completo","transfer":"Dati trasferiti","cached":"dalla cache o non misurato","requests":"Richieste di rete","https":"Connessione cifrata (HTTPS)","file_proto":"file locale","csp":"Content Security Policy (CSP)","csp_none":"non attiva","csp_weak":"debole (consente unsafe-inline/eval)","csp_ok":"attiva, senza unsafe-inline/eval","cookies":"Cookie","none":"nessuno","third":"Script, stili e frame di terze parti","none_third":"nessuno (tutto il codice proviene da questo dominio)","referrer":"Referrer","default":"predefinito","storage":"Archiviazione locale","keys":"chiavi","lang":"Lingua della pagina","title_tag":"Titolo","desc":"Descrizione (meta)","viewport":"Viewport","alt":"Immagini senza testo alternativo","names":"Pulsanti/link senza nome","labels":"Campi senza etichetta","none_missing":"nessuno","manifest":"Manifest PWA","sw":"Service worker","active":"attivo","no_sw":"non registrato","offline":"Funziona offline","offline_ok":"sì, cache locale pronta","offline_unknown":"sconosciuto","close":"Chiudi","m1":"Nessun cookie, nessun tracciamento, nessuna analisi","m2":"CSP con hash, senza unsafe-inline","m3":"I dati restano nel tuo browser; nulla ne esce","m4":"Navigazione da tastiera, contrasto e dimensione regolabili","m5":"Codice aperto (Apache-2.0), segnalazione delle vulnerabilità tramite security.txt","note":"Le verifiche vengono eseguite in locale e possono differire da un audit esterno."},"es":{"title":"Calidad y seguridad","lead":"Indicadores de rendimiento y seguridad: mediciones hechas al compilar y comprobaciones ejecutadas ahora mismo en tu navegador.","scores":"Puntuaciones de Lighthouse","s_perf":"Rendimiento","s_a11y":"Accesibilidad","s_bp":"Buenas prácticas","s_seo":"SEO","measured":"Medido el {date} · {tool}","perf_h":"Rendimiento en directo (esta visita)","sec_h":"Seguridad comprobada ahora, en tu navegador","meas_h":"Medidas aplicadas","measuring":"Midiendo…","checking":"Comprobando…","ttfb":"Tiempo hasta el primer byte","fcp":"Primer renderizado (FCP)","lcp":"Elemento más grande (LCP)","cls":"Cambios de diseño (CLS)","load":"Carga completa","transfer":"Datos transferidos","cached":"desde la caché o sin medir","requests":"Solicitudes de red","https":"Conexión cifrada (HTTPS)","file_proto":"archivo local","csp":"Política de seguridad de contenido (CSP)","csp_none":"inactiva","csp_weak":"débil (permite unsafe-inline/eval)","csp_ok":"activa, sin unsafe-inline/eval","cookies":"Cookies","none":"ninguna","third":"Scripts, estilos y marcos de terceros","none_third":"ninguno (todo el código procede de este dominio)","referrer":"Referrer","default":"predeterminado","storage":"Almacenamiento local","keys":"claves","lang":"Idioma de la página","title_tag":"Título","desc":"Descripción (meta)","viewport":"Viewport","alt":"Imágenes sin texto alternativo","names":"Botones/enlaces sin nombre","labels":"Campos sin etiqueta","none_missing":"ninguno","manifest":"Manifiesto PWA","sw":"Service worker","active":"activo","no_sw":"no registrado","offline":"Funciona sin conexión","offline_ok":"sí, caché local lista","offline_unknown":"desconocido","close":"Cerrar","m1":"Sin cookies, sin seguimiento, sin analítica","m2":"CSP con hashes, sin unsafe-inline","m3":"Los datos permanecen en tu navegador; nada sale de él","m4":"Navegación con teclado, contraste y tamaño ajustables","m5":"Código abierto (Apache-2.0), notificación de vulnerabilidades mediante security.txt","note":"Las comprobaciones se ejecutan localmente y pueden diferir de una auditoría externa."},"pt":{"title":"Qualidade e segurança","lead":"Indicadores de desempenho e segurança: medições feitas na compilação e verificações executadas agora mesmo no seu navegador.","scores":"Pontuações do Lighthouse","s_perf":"Desempenho","s_a11y":"Acessibilidade","s_bp":"Boas práticas","s_seo":"SEO","measured":"Medido em {date} · {tool}","perf_h":"Desempenho em direto (esta visita)","sec_h":"Segurança verificada agora, no seu navegador","meas_h":"Medidas aplicadas","measuring":"A medir…","checking":"A verificar…","ttfb":"Tempo até ao primeiro byte","fcp":"Primeira renderização (FCP)","lcp":"Maior elemento (LCP)","cls":"Mudanças de esquema (CLS)","load":"Carregamento completo","transfer":"Dados transferidos","cached":"da cache ou não medido","requests":"Pedidos de rede","https":"Ligação cifrada (HTTPS)","file_proto":"ficheiro local","csp":"Política de segurança de conteúdo (CSP)","csp_none":"inativa","csp_weak":"fraca (permite unsafe-inline/eval)","csp_ok":"ativa, sem unsafe-inline/eval","cookies":"Cookies","none":"nenhum","third":"Scripts, estilos e quadros de terceiros","none_third":"nenhum (todo o código provém deste domínio)","referrer":"Referrer","default":"predefinido","storage":"Armazenamento local","keys":"chaves","lang":"Idioma da página","title_tag":"Título","desc":"Descrição (meta)","viewport":"Viewport","alt":"Imagens sem texto alternativo","names":"Botões/ligações sem nome","labels":"Campos sem etiqueta","none_missing":"nenhum","manifest":"Manifesto PWA","sw":"Service worker","active":"ativo","no_sw":"não registado","offline":"Funciona offline","offline_ok":"sim, cache local pronta","offline_unknown":"desconhecido","close":"Fechar","m1":"Sem cookies, sem rastreamento, sem análise","m2":"CSP com hashes, sem unsafe-inline","m3":"Os dados ficam no seu navegador; nada sai dele","m4":"Navegação por teclado, contraste e tamanho ajustáveis","m5":"Código aberto (Apache-2.0), comunicação de vulnerabilidades através de security.txt","note":"As verificações são executadas localmente e podem diferir de uma auditoria externa."},"hu":{"title":"Minőség és biztonság","lead":"Teljesítmény- és biztonsági mutatók: a fordításkor végzett mérések és a böngésződben éppen most futtatott ellenőrzések.","scores":"Lighthouse-pontszámok","s_perf":"Teljesítmény","s_a11y":"Hozzáférhetőség","s_bp":"Ajánlott gyakorlatok","s_seo":"SEO","measured":"Mérve: {date} · {tool}","perf_h":"Élő teljesítmény (ez a látogatás)","sec_h":"Biztonság, most ellenőrizve a böngésződben","meas_h":"Alkalmazott intézkedések","measuring":"Mérés…","checking":"Ellenőrzés…","ttfb":"Idő az első bájtig","fcp":"Első megjelenítés (FCP)","lcp":"Legnagyobb elem (LCP)","cls":"Elrendezés-eltolódások (CLS)","load":"Teljes betöltés","transfer":"Átvitt adatok","cached":"gyorsítótárból vagy nem mérve","requests":"Hálózati kérések","https":"Titkosított kapcsolat (HTTPS)","file_proto":"helyi fájl","csp":"Tartalombiztonsági irányelv (CSP)","csp_none":"inaktív","csp_weak":"gyenge (engedi az unsafe-inline/eval használatát)","csp_ok":"aktív, unsafe-inline/eval nélkül","cookies":"Sütik","none":"nincs","third":"Külső szkriptek, stílusok és keretek","none_third":"nincs (minden kód erről a tartományról érkezik)","referrer":"Referrer","default":"alapértelmezett","storage":"Helyi tárolás","keys":"kulcs","lang":"Az oldal nyelve","title_tag":"Cím","desc":"Leírás (meta)","viewport":"Viewport","alt":"Alternatív szöveg nélküli képek","names":"Név nélküli gombok/hivatkozások","labels":"Címke nélküli mezők","none_missing":"nincs","manifest":"PWA-jegyzék","sw":"Service worker","active":"aktív","no_sw":"nincs regisztrálva","offline":"Offline is működik","offline_ok":"igen, a helyi gyorsítótár kész","offline_unknown":"ismeretlen","close":"Bezárás","m1":"Nincsenek sütik, nincs követés, nincs elemzés","m2":"CSP kivonatokkal, unsafe-inline nélkül","m3":"Az adatok a böngésződben maradnak; semmi sem hagyja el","m4":"Billentyűzetes navigáció, állítható kontraszt és méret","m5":"Nyílt kód (Apache-2.0), sebezhetőségek bejelentése a security.txt-n keresztül","note":"Az ellenőrzések helyben futnak, és eltérhetnek egy külső auditálástól."},"de":{"title":"Qualität und Sicherheit","lead":"Leistungs- und Sicherheitsindikatoren: beim Build durchgeführte Messungen und Prüfungen, die gerade jetzt in Ihrem Browser laufen.","scores":"Lighthouse-Werte","s_perf":"Leistung","s_a11y":"Barrierefreiheit","s_bp":"Bewährte Verfahren","s_seo":"SEO","measured":"Gemessen am {date} · {tool}","perf_h":"Live-Leistung (dieser Besuch)","sec_h":"Sicherheit, jetzt in Ihrem Browser geprüft","meas_h":"Angewandte Maßnahmen","measuring":"Messung läuft…","checking":"Prüfung läuft…","ttfb":"Zeit bis zum ersten Byte","fcp":"Erste Darstellung (FCP)","lcp":"Größtes Element (LCP)","cls":"Layout-Verschiebungen (CLS)","load":"Vollständiges Laden","transfer":"Übertragene Daten","cached":"aus dem Cache oder nicht gemessen","requests":"Netzwerkanfragen","https":"Verschlüsselte Verbindung (HTTPS)","file_proto":"lokale Datei","csp":"Content Security Policy (CSP)","csp_none":"inaktiv","csp_weak":"schwach (erlaubt unsafe-inline/eval)","csp_ok":"aktiv, ohne unsafe-inline/eval","cookies":"Cookies","none":"keine","third":"Skripte, Stile und Frames von Drittanbietern","none_third":"keine (der gesamte Code stammt von dieser Domain)","referrer":"Referrer","default":"Standard","storage":"Lokaler Speicher","keys":"Schlüssel","lang":"Seitensprache","title_tag":"Titel","desc":"Beschreibung (Meta)","viewport":"Viewport","alt":"Bilder ohne Alternativtext","names":"Schaltflächen/Links ohne Namen","labels":"Felder ohne Beschriftung","none_missing":"keine","manifest":"PWA-Manifest","sw":"Service Worker","active":"aktiv","no_sw":"nicht registriert","offline":"Funktioniert offline","offline_ok":"ja, lokaler Cache bereit","offline_unknown":"unbekannt","close":"Schließen","m1":"Keine Cookies, kein Tracking, keine Analyse","m2":"CSP mit Hashes, ohne unsafe-inline","m3":"Die Daten bleiben in Ihrem Browser; nichts verlässt ihn","m4":"Tastaturnavigation, einstellbarer Kontrast und Größe","m5":"Offener Code (Apache-2.0), Meldung von Schwachstellen über security.txt","note":"Die Prüfungen laufen lokal und können von einem externen Audit abweichen."}}}</script>
 <!--fff:kit:end-->
+<!--fff:info:start-->
+<script type="application/json" id="fff-info">{"schema":1,"slug":"veriga","name":"VERIGA · verificator de legături / link checker","version":"","updated":"2026-11-22","description":"VERIGA: verificator de legături în Rust, implementare independentă. Găsește legăturile rupte, propune reparația, o verifică live și o aplică cu copie de siguranță și anulare.","egress":[],"permissions":["clipboard","localStorage"],"storageKeys":[],"sizeBytes":426030,"sha256":"9cca202caae362399a0ed6f73b45704f5ce2228bb97ef940b57275cf87bdcda7","csp":{"present":true,"directives":{"default-src":"'none'","script-src":"sha256×4","style-src":"sha256×2","img-src":"'self' data:","media-src":"'self'","font-src":"'self'","connect-src":"'none'","base-uri":"'none'","form-action":"'none'","manifest-src":"'none'","upgrade-insecure-requests":"''"},"scriptInline":"hash","connect":"'none'"},"features":{"export":true,"import":false,"i18n":["fr","it","es","pt","hu","de"],"pwa":{"manifest":false,"serviceWorker":false},"modules":["core","store","view","a11y","share","quality"]},"kit":{"version":"1.8.3","modules":["core","store","view","a11y","share","quality"]},"selfSerializing":false,"quality":{"scores":{"perf":72,"a11y":100,"bp":100,"seo":92},"date":"2026-12-18","tool":"Lighthouse 12.8.2","note":"emulare mobil, rețea 4G încetinită, server local fără compresie"}}</script>
+<!--fff:info:end-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="VERIGA: verificador de links em Rust, implementação independente. Encontra links quebrados, propõe a correção, verifica ao vivo e aplica com cópia de segurança e desfazer.">
 <meta property="og:title" content="VERIGA · verificador de links">
