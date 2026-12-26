@@ -85,6 +85,14 @@ veriga https://example.com --ignore-status 999 --exclude '/logout' -o s.veriga
 
 A kilépési kód `2`, ha hibás hivatkozásokat találtak (CI-ben hasznos); a `--no-fail` kikapcsolja. A `veriga --help` mindent felsorol. A kilépési kód `3`, ha a futást megszakították vagy a `--max-urls` / `--max-per-pattern` (csapdák, alapértelmezés 5000 oldal útvonalmintánként) megcsonkította; a `3` elsőbbséget élvez a `2`-vel szemben. A `veriga check URL` egyenértékű a `veriga URL` paranccsal.
 
+## Új verzió keresése
+
+```bash
+veriga check-update    # csak amikor te futtatod; a --proxy-preset tor a Toron megy át
+```
+
+A VERIGA magától soha nem keres frissítést. A `veriga check-update` (vagy a grafikus felület **Check for a new version…** gombja, angolul vagy románul) az `api.github.com` címet hívja, amely látja az IP-címedet (vagy a proxyét), elolvassa a kiadások nyilvános listáját, és megmondja, hogy a legújabb verziód van-e, vagy linket ad a kiadások oldalára. Semmit nem tölt le és nem telepít.
+
 ## Fordítás
 
 ```bash

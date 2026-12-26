@@ -4,7 +4,7 @@ Tags: broken links, link checker, seo, maintenance, trade-free
 Requires at least: 6.2
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -51,6 +51,9 @@ Tick "Allow private/local addresses" on the Scheduled check tab. VERIGA blocks p
 No. There is no telemetry and no account. E-mails go through your site's own `wp_mail`.
 
 == Changelog ==
+
+= 1.6.0 =
+* Bundles VERIGA 1.6.0: the desktop app and CLI can check, only when you ask, whether a newer version exists. The plugin itself contacts nothing new.
 
 = 1.5.1 =
 * Bundles VERIGA 1.5.1: same code as 1.5.0; this release corrects the version labels, the packaging checks and the download page.

@@ -30,6 +30,7 @@ pub mod sitemap;
 pub mod srcscan;
 pub mod sri;
 pub mod textio;
+pub mod update;
 pub mod urlutil;
 
 pub use config::{Config, OrphanConfig};

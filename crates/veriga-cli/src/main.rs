@@ -2,6 +2,7 @@
 
 mod fff;
 mod guardian;
+mod update;
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::{CommandFactory, FromArgMatches, Parser};
@@ -32,7 +33,8 @@ guardian    verificare + reparare + istoric / check + fix + history\n  \
 compliance  raport de conformitate / compliance report\n  \
 history     istoricul verificărilor / check history\n  \
 watch       verificare periodică / periodic checks\n  \
-wizard      configurare ghidată / guided setup\n\n\
+wizard      configurare ghidată / guided setup\n  \
+check-update  există o versiune nouă? (la cerere) / is there a newer version? (on demand)\n\n\
 Un director cu numele unei subcomenzi se verifică prin `veriga ./lint` sau `veriga -- lint`.\n\
 A directory named like a subcommand is checked with `veriga ./lint` or `veriga -- lint`.\n\n\
 Coduri de ieșire / Exit codes: 0 ok · 1 eroare de utilizare / usage error · \
@@ -660,6 +662,9 @@ async fn main() -> Result<()> {
     {
         return guardian::dispatch().await;
     }
+    if std::env::args().nth(1).as_deref() == Some("check-update") {
+        return update::dispatch().await;
+    }
     // `veriga check URL` ≡ `veriga URL` (forma folosită în Docker și documentație)
     let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
     if argv.get(1).is_some_and(|a| a == "check") {
@@ -1059,6 +1064,7 @@ mod tests {
         for n in guardian::NAMES {
             assert!(h.contains(n), "{n}");
         }
+        assert!(h.contains("check-update"));
         assert!(h.contains("-- lint"));
     }
 

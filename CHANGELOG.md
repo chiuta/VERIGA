@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/ro/1.1.0/) · versionare [
 
 ## [Nepublicat / Unreleased]
 
+## [1.6.0] — 2026-12-26
+
+### Adăugat
+- **Verificare de versiune nouă, numai la cerere:** `veriga check-update` (opțional `--proxy` / `--proxy-preset`) și butonul „Caută versiune nouă…” din interfața nativă, care folosește proxy-ul ales în opțiuni. Înainte de cerere se afișează ce gazdă este contactată (`api.github.com`) și că aceasta vede adresa IP. Programul citește lista de release-uri (pre-versiunile intră, ciornele nu; în lipsa lor, etichetele), compară versiunile după SemVer și arată legătura spre pagina versiunilor. Nu descarcă și nu instalează nimic; nu există verificare automată.
+
 ### Securitate
 - DNS rebinding închis la conectare: un nume verificat ca public și apoi re-rezolvat de clientul HTTP la o adresă privată (ex. 203.0.113.9 apoi 127.0.0.1) este refuzat la conectare (`GuardedResolver`, `Skipped`). PoC local înainte: serviciul intern a primit cererea; după: nicio cerere. Test: `netguard::tests::a_name_checked_as_public_may_not_connect_to_a_private_address`.
 

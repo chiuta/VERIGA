@@ -85,6 +85,14 @@ veriga https://example.com --ignore-status 999 --exclude '/logout' -o s.veriga
 
 Código de salida `2` si se encontraron enlaces rotos (útil en CI); `--no-fail` lo desactiva. `veriga --help` lo muestra todo. Código de salida `3` si la ejecución se canceló o se truncó por `--max-urls` / `--max-per-pattern` (trampas de rastreo, por defecto 5000 páginas por patrón de ruta); `3` tiene prioridad sobre `2`. `veriga check URL` equivale a `veriga URL`.
 
+## Buscar una versión nueva
+
+```bash
+veriga check-update    # solo cuando lo ejecutas; --proxy-preset tor pasa por Tor
+```
+
+VERIGA nunca busca actualizaciones por sí solo. `veriga check-update` (o el botón **Check for a new version…** de la interfaz gráfica, en inglés o rumano) contacta con `api.github.com`, que ve tu dirección IP (o la del proxy), lee la lista pública de versiones y dice si la tuya es la más reciente o da el enlace a la página de versiones. No descarga ni instala nada.
+
 ## Compilación
 
 ```bash

@@ -6,7 +6,7 @@ description.en = "Link checker: finds broken links, redirects and slow pages; in
 description.fr = "Vérificateur de liens : liens cassés, redirections et pages lentes ; édition HTML autonome et Link Guardian planifié en option."
 description.ro = "Verificator de legături: legături rupte, redirecționări și pagini lente; ediția HTML dintr-un singur fișier și Link Guardian programat, opțional."
 
-version = "1.5.1~ynh1"
+version = "1.6.0~ynh1"
 
 maintainers = ["chiuta"]
 
@@ -53,9 +53,9 @@ ram.runtime = "20M"
 
 [resources]
     [resources.sources.main]
-    amd64.url = "https://github.com/chiuta/VERIGA/releases/download/v1.5.1/veriga-x86_64-unknown-linux-musl.tar.gz"
+    amd64.url = "https://github.com/chiuta/VERIGA/releases/download/v1.6.0/veriga-x86_64-unknown-linux-musl.tar.gz"
     amd64.sha256 = "087fd01e6725081e7e2a97894fc70ece7ea81fa1165002e312b9e50e9dcb3c2b"
-    arm64.url = "https://github.com/chiuta/VERIGA/releases/download/v1.5.1/veriga-aarch64-unknown-linux-musl.tar.gz"
+    arm64.url = "https://github.com/chiuta/VERIGA/releases/download/v1.6.0/veriga-aarch64-unknown-linux-musl.tar.gz"
     arm64.sha256 = "06f77c05ccf3e9976df5af64db162082f587f81db596339ac83a61067238dee1"
 
     autoupdate.strategy = "latest_github_release"

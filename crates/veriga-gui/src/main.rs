@@ -7,6 +7,7 @@
 
 mod bounded;
 mod guardian_ui;
+mod update_ui;
 use eframe::egui::{self, Color32, RichText};
 use egui_extras::{Column, TableBuilder};
 use std::path::PathBuf;
@@ -87,6 +88,7 @@ struct App {
     /// plasă de siguranță: (început fereastră, număr de schimbări automate)
     zoom_flips: Option<(std::time::Instant, u8)>,
     gd: guardian_ui::GuardianUi,
+    upd: update_ui::UpdateUi,
 }
 
 const ZOOM_MIN: f32 = 0.6;
@@ -162,6 +164,7 @@ impl App {
             zoom_wait: 0,
             zoom_flips: None,
             gd: guardian_ui::GuardianUi::default(),
+            upd: update_ui::UpdateUi::default(),
         }
     }
 
@@ -768,6 +771,7 @@ impl eframe::App for App {
             self.gd.show(ctx, &sess, eng);
             self.session = sess;
         }
+        self.upd.show(ctx, self.english, self.cfg.proxy.as_deref());
 
         egui::Panel::top("top").show(root, |ui| {
             ui.add_space(4.0);
@@ -1345,7 +1349,7 @@ impl eframe::App for App {
         egui::Panel::bottom("zoom").show(root, |ui| {
             ui.add_space(2.0);
             ui.horizontal(|ui| {
-                ui.add_space(((ui.available_width() - 300.0) / 2.0).max(0.0));
+                ui.add_space(((ui.available_width() - 480.0) / 2.0).max(0.0));
                 let cur = self.zoom_applied;
                 let out = egui::Button::new("🔍➖");
                 if ui
@@ -1378,6 +1382,13 @@ impl eframe::App for App {
                 {
                     self.zoom = None;
                     self.zoom_wait = 4;
+                }
+                ui.separator();
+                if ui
+                    .button(self.t("Caută versiune nouă…", "Check for a new version…"))
+                    .clicked()
+                {
+                    self.upd.open = true;
                 }
             });
             ui.add_space(2.0);
