@@ -1007,7 +1007,12 @@ async fn http_check(
     let mut delay = Duration::from_millis(cfg.delay_ms);
     // Pagina de start a fost cerută explicit de utilizator: robots.txt nu o poate
     // „ascunde” (altfel un site mort sau blocat ar ieși „0 rupte”, cod 0).
-    if t.internal && cfg.respect_robots && t.kind != LinkKind::Start {
+    // robots.txt nu se cere de la o țintă blocată anti-SSRF (`http_once` o raportează ca omisă)
+    if t.internal
+        && cfg.respect_robots
+        && t.kind != LinkKind::Start
+        && !sh.is_private_target(&t.url).await
+    {
         let rules = sh.robots.get(&sh.client, &t.url, &cfg.robots_token()).await;
         let mut pq = t.url.path().to_string();
         if let Some(q) = t.url.query() {
@@ -1281,19 +1286,35 @@ async fn ftp_probe(u: &Url) -> Result<(Option<u64>, String), (Status, String)> {
     }
     let host = u.host_str().unwrap_or("").to_string();
     let port = u.port().unwrap_or(21);
-    let stream = tokio::net::TcpStream::connect((host.as_str(), port))
+    let failed = |e: std::io::Error| {
+        let m = e.to_string().to_ascii_lowercase();
+        if m.contains("lookup") || m.contains("resolve") || m.contains("name or service") {
+            (
+                Status::DnsFailure,
+                tr("gazda FTP nu a fost găsită", "FTP host not found").to_string(),
+            )
+        } else {
+            (Status::NoConnection, short(&e.to_string()))
+        }
+    };
+    // o singură rezolvare, verificată și folosită la conectare (anti-SSRF, DNS rebinding)
+    let addrs: Vec<std::net::SocketAddr> = tokio::net::lookup_host((host.as_str(), port))
         .await
-        .map_err(|e| {
-            let m = e.to_string().to_ascii_lowercase();
-            if m.contains("lookup") || m.contains("resolve") || m.contains("name or service") {
-                (
-                    Status::DnsFailure,
-                    tr("gazda FTP nu a fost găsită", "FTP host not found").to_string(),
-                )
-            } else {
-                (Status::NoConnection, short(&e.to_string()))
-            }
-        })?;
+        .map_err(failed)?
+        .collect();
+    if crate::netguard::rebound(&host, &addrs) {
+        return Err((
+            Status::Skipped,
+            tr(
+                "adresă privată/locală blocată la conectare (anti-SSRF, DNS rebinding; vezi --allow-private)",
+                "private/local address blocked at connect time (anti-SSRF, DNS rebinding; see --allow-private)",
+            )
+            .into(),
+        ));
+    }
+    let stream = tokio::net::TcpStream::connect(&addrs[..])
+        .await
+        .map_err(failed)?;
     let io = |e: std::io::Error| (Status::FtpError, short(&e.to_string()));
     let (rd, mut wr) = stream.into_split();
     let mut rd = BufReader::new(rd);
@@ -1461,6 +1482,39 @@ mod tests {
     }
 
     use super::*;
+
+    #[tokio::test]
+    async fn ftp_rebound_name_is_not_contacted() {
+        // o adresă folosită numai aici: lista numelor verificate este globală
+        crate::netguard::remember_public("127.0.0.2");
+        let u = Url::parse("ftp://127.0.0.2:9/x").unwrap();
+        assert_eq!(ftp_probe(&u).await.unwrap_err().0, Status::Skipped);
+    }
+
+    #[tokio::test]
+    async fn robots_txt_is_not_fetched_from_a_blocked_target() {
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        l.set_nonblocking(true).unwrap();
+        let url = Url::parse(&format!("http://{}/x", l.local_addr().unwrap())).unwrap();
+        let mut c = Config::with_start("https://example.com/");
+        c.respect_robots = true;
+        let sh = Shared::new(Arc::new(c)).unwrap();
+        let t = Task {
+            url,
+            kind: LinkKind::Page,
+            depth: 1,
+            parse: false,
+            internal: true,
+            idx: 0,
+            host: "127.0.0.1".into(),
+            sri_origin: None,
+        };
+        let mut r = LinkResult::new(t.url.as_str(), t.kind, t.depth, t.internal);
+        let mut hdr = HeaderInfo::default();
+        http_check(&sh, &t, &mut r, &mut hdr).await;
+        assert_eq!(r.status, Status::Skipped);
+        assert!(l.accept().is_err(), "serviciul intern a fost contactat");
+    }
 
     #[tokio::test]
     async fn ssrf_guard_blocks_private_targets_from_public_start() {

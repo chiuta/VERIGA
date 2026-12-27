@@ -38,7 +38,8 @@ fn localized_command() -> clap::Command {
 
 fn proxy_url(a: &Args) -> Result<Option<String>> {
     let Some(id) = &a.proxy_preset else {
-        return Ok(a.proxy.clone());
+        // `--proxy ""` înseamnă fără proxy: altfel mesajul ar spune că serverul nu vede adresa ta
+        return Ok(a.proxy.clone().filter(|p| !p.trim().is_empty()));
     };
     let p = veriga_core::proxy::preset(id).ok_or_else(|| {
         anyhow!(trf!(
@@ -83,6 +84,8 @@ mod tests {
         );
         let a = Args::try_parse_from(["veriga check-update", "--proxy", "http://h:1"]).unwrap();
         assert_eq!(proxy_url(&a).unwrap().as_deref(), Some("http://h:1"));
+        let a = Args::try_parse_from(["veriga check-update", "--proxy", " "]).unwrap();
+        assert_eq!(proxy_url(&a).unwrap(), None);
         let a = Args::try_parse_from(["veriga check-update"]).unwrap();
         assert_eq!(proxy_url(&a).unwrap(), None);
         let a = Args::try_parse_from(["veriga check-update", "--proxy-preset", "x"]).unwrap();

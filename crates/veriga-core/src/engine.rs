@@ -867,7 +867,7 @@ impl Coord {
                     .trim_end_matches(":443")
                     .trim_end_matches(":80")
             );
-            if !origins.insert(origin.clone()) {
+            if !origins.insert(origin.clone()) || self.sh.is_private_target(&u).await {
                 continue;
             }
             let rules = self.sh.robots.get(&self.sh.client, &u, &token).await;

@@ -78,7 +78,8 @@ pub fn host_is_private_syntactic(host: &str) -> bool {
 
 /// Verificare completă: literal, nume local sau rezolvare DNS spre adrese private.
 ///
-/// Un nume găsit public aici este reținut: [`GuardedResolver`] îl verifică din nou în clipa conectării.
+/// Un nume negăsit privat aici (public sau nerezolvabil) este reținut: [`GuardedResolver`] îl verifică
+/// din nou în clipa conectării.
 pub async fn host_is_private(host: &str, port: u16) -> bool {
     if host_is_private_syntactic(host) {
         return true;
@@ -95,7 +96,12 @@ pub async fn host_is_private(host: &str, port: u16) -> bool {
             }
             private
         }
-        Err(_) => false,
+        // Și un eșec de rezolvare se reține: un server DNS ostil poate răspunde întâi cu SERVFAIL
+        // și apoi, la conectare, cu o adresă privată.
+        Err(_) => {
+            remember_public(h);
+            false
+        }
     }
 }
 
@@ -114,7 +120,7 @@ fn name_key(host: &str) -> String {
     host.trim_end_matches('.').to_ascii_lowercase()
 }
 
-fn remember_public(host: &str) {
+pub(crate) fn remember_public(host: &str) {
     if let Ok(mut set) = public_names().lock() {
         set.insert(name_key(host));
     }
@@ -123,7 +129,7 @@ fn remember_public(host: &str) {
 /// Un nume trecut de verificare ca public nu are voie să se rezolve, la conectare, spre o adresă
 /// privată. Numele care nu au trecut prin verificare (un proxy din rețeaua locală, gazda privată
 /// dată explicit ca start, totul sub `--allow-private`) nu sunt atinse.
-fn rebound(host: &str, addrs: &[std::net::SocketAddr]) -> bool {
+pub(crate) fn rebound(host: &str, addrs: &[std::net::SocketAddr]) -> bool {
     addrs.iter().any(|a| ip_is_private(a.ip()))
         && public_names()
             .lock()
@@ -175,6 +181,13 @@ mod tests {
     }
 
     use super::*;
+
+    #[tokio::test]
+    async fn a_failed_first_lookup_does_not_leave_the_name_unguarded() {
+        let name = "no-such-host.invalid";
+        assert!(!host_is_private(name, 80).await);
+        assert!(rebound(name, &["127.0.0.1:0".parse().unwrap()]));
+    }
 
     #[test]
     fn classifies() {
