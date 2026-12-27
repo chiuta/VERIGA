@@ -699,7 +699,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JQ/7Yhn7O+sKmuZN2xshEXzwwMvqVlo2OANl/JrM2lY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-iueSU23dHUd1TG7L7C8Ni3WBiE7Ar5Slzj5DEbnq/Os=' 'sha256-/6k36IUg6sYQFZT+Y2ZbfpW88IebpHnbcc2tZXp7JDA='; style-src-elem 'sha256-a8VMdJ3OHewnZdAAAl0FTxbEw3xSkom47Fk85zNJdQI='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src http: https: blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JQ/7Yhn7O+sKmuZN2xshEXzwwMvqVlo2OANl/JrM2lY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-iueSU23dHUd1TG7L7C8Ni3WBiE7Ar5Slzj5DEbnq/Os=' 'sha256-kryztTnvaE1uo+KgNH6bnFFcRiqE7FiUzegfVixxNok='; style-src-elem 'sha256-a8VMdJ3OHewnZdAAAl0FTxbEw3xSkom47Fk85zNJdQI='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src http: https: blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
 <title>VERIGA — verificator de legături</title>
 <style>
 :root{--bg:#f6f6f2;--fg:#1c1f23;--mut:#677079;--card:#fff;--bd:#d8dce1;--ok:#17794c;--bad:#b3261e;--warn:#98660a;--acc:#2f5fd0;--accfg:#fff;--row:#f1f3f5}
@@ -2274,13 +2274,22 @@ function gdRender() {
   b.innerHTML = h;
 }
 async function gdLoadFiles(list) {
-  for (const f of list) { if (f.size > 20e6) continue; const rel = f.webkitRelativePath || f.name; const k = gDetect(rel, ''); const txt = await f.text(); if (!k && !(rel.toLowerCase().endsWith('.xml'))) continue; GD.files.set(rel, { text: txt, backup: null, dirty: false }); }
-  GD.msg = GD.files.size + gl(' fișiere încărcate', ' files loaded'); gdRender();
+  const bad = [];
+  for (const f of list) {
+    if (f.size > 20e6) continue; const rel = f.webkitRelativePath || f.name; if (!gDetect(rel, '') && !(rel.toLowerCase().endsWith('.xml'))) continue;
+    // doar UTF-8: altfel rescrierea ar strica textul; BOM-ul se pune la loc la scriere
+    const u = new Uint8Array(await f.arrayBuffer()); let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(u); } catch (e) { bad.push(rel); GD.files.delete(rel); continue; }
+    GD.files.set(rel, { text, bom: u[0] === 0xEF && u[1] === 0xBB && u[2] === 0xBF, backup: null, dirty: false });
+  }
+  GD.msg = GD.files.size + gl(' fișiere încărcate', ' files loaded');
+  if (bad.length) GD.msg += ' · ' + bad.join(', ') + gl(': nu este UTF-8; în browser se poate doar analiza. Pentru reparații folosește `veriga fix`, care păstrează codificarea.', ': not UTF-8; the browser can only analyze it. To fix it use `veriga fix`, which keeps the encoding.');
+  gdRender();
 }
-function gdDownloadModified() { for (const [n, f] of GD.files) if (f.dirty) download(n.split('/').pop(), 'text/plain', f.text); }
+function gdDownloadModified() { for (const [n, f] of GD.files) if (f.dirty) download(n.split('/').pop(), 'text/plain', (f.bom ? '\uFEFF' : '') + f.text); }
 async function gdWriteFolder() {
   try { const root = await window.showDirectoryPicker({ mode: 'readwrite' }); let n = 0;
-    for (const [rel, f] of GD.files) { if (!f.dirty) continue; const parts = rel.split('/'); if (parts.length > 1) parts.shift(); let dir = root; for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p); const fh = await dir.getFileHandle(parts[parts.length - 1]); const w = await fh.createWritable(); await w.write(f.text); await w.close(); n++; }
+    for (const [rel, f] of GD.files) { if (!f.dirty) continue; const parts = rel.split('/'); if (parts.length > 1) parts.shift(); let dir = root; for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p); const fh = await dir.getFileHandle(parts[parts.length - 1]); const w = await fh.createWritable(); await w.write((f.bom ? '\uFEFF' : '') + f.text); await w.close(); n++; }
     GD.msg = n + gl(' fișiere scrise', ' files written'); } catch (e) { GD.msg = String(e.message || e); } gdRender();
 }
 document.addEventListener('DOMContentLoaded', () => {
