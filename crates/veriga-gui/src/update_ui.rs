@@ -53,6 +53,8 @@ impl UpdateUi {
         egui::Window::new(t("Versiune nouă", "New version"))
             .bounded(ctx)
             .resizable(false)
+            // dialog scurt: înălțimea urmează textul, deci fără zonă de derulare
+            .scroll([false, false])
             .default_width(420.0)
             .open(&mut open)
             .show(ctx, |ui| {
