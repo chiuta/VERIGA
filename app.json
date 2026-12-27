@@ -11,8 +11,8 @@
     "localStorage"
   ],
   "storageKeys": [],
-  "sizeBytes": 426030,
-  "sha256": "9cca202caae362399a0ed6f73b45704f5ce2228bb97ef940b57275cf87bdcda7",
+  "sizeBytes": 428506,
+  "sha256": "81927e3465ba371ae2d40f52a51ec08c11298724c53683d39624ca4110ee0429",
   "csp": {
     "present": true,
     "directives": {
@@ -56,7 +56,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.3",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",
